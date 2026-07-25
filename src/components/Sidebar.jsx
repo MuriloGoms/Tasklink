@@ -1,5 +1,5 @@
 import {Home, Search, ClipboardList, Wallet, History, Users, Mail, BarChart3, Gift, Shield, Headphones, User, Headset, Icon} from "lucide-react";
-import LogoBlackBg from '../assets/Logo_Black_Bg.jpeg';
+import LogoBlackBg from '../assets/Logo_fundo_transparente.png';
 
 const menuItems = [
     {label: "Início", icon: Home},
@@ -17,9 +17,9 @@ const menuItems = [
 export function Sidebar(){
     return(
         <aside className="fixed left-0 top-0 z-40 flex h-screen w-64 flex-col border-r border-white/5 bg-[#020a18] px-4 py-6">
-            <div className="mb-8 flex items-center gap-3 px-2">
-                <div className="flex size-9 items-center justify-center">
-                    <img src={LogoBlackBg} alt="logo" className="h-12 w-12 object-contain rounded-2xl" />
+            <div className="mb-8 flex items-center">
+                <div className="flex size-13 items-center justify-center">
+                    <img src={LogoBlackBg} alt="logo" className="h-16 w-16 object-contain rounded-2xl" />
                 </div>
 
                 <h1 className="text-2xl font-bold">Tasklink</h1> 

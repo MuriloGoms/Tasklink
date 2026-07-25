@@ -1,16 +1,18 @@
 import { Clipboard, ClipboardCheck, Gem, Trophy } from "lucide-react";
 import { DashboardCard } from "../components/DashboardCard";
+import { Header } from "../components/Header/Header";
+
 
 export function Home() {
   return (
     <div className="relative min-h-screen overflow-hidden">
-      <div className="pointer-events-none
-          absolute inset-0 min-h-screen bg-linear-to-br from-[#06152d] via-[#020b1d] to-[#010612]" />
+      <div className="pointer-events-none absolute inset-0 min-h-screen bg-linear-to-br from-[#06152d] via-[#020b1d] to-[#010612]" />
+      <Header />
 
       <div className="relative z-10 p-8">
-        <h2 className="text-xl font-bold">Bem vindo de volta, Chefe</h2>
+        <h2 className="text-[27px] font-bold">Bem vindo de volta, Chefe</h2>
 
-        <p className="mt-1 text-sm text-slate-400">
+        <p className="mt-1 text-[16px] text-slate-400">
           Complete missões, ganhe recompensas e evolua todos os dias.
         </p>
       </div>
