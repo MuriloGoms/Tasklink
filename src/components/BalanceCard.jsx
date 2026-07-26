@@ -14,14 +14,14 @@ export function BalanceCard({ balance }) {
             <p className="text-xs text-slate-400">Saldo disponivel</p>
 
             {/* Text balance color */}
-            <strong className="mt-1 block text-lg font-semibold leading-none text-emerald-400">
+            <strong className="mt-1 block text-lg font-semibold leading-none text-green-400">
                 {formatterBalance}
             </strong>
       </div>
 
         {/* Wallet icon color */}
       <div className="flex h-10 w-10 items-center justify-center">
-        <Wallet strokeWidth={2} size={25} className="shrink-0 text-emerald-400"/>
+        <Wallet strokeWidth={2} size={25} className="shrink-0 text-green-400"/>
       </div>
 
     </div>
