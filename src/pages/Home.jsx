@@ -2,6 +2,7 @@ import { Clipboard, ClipboardCheck, Gem, Trophy } from "lucide-react";
 import { DashboardCard } from "../components/DashboardCard";
 import { Header } from "../components/Header/Header";
 import { PerformanceCard } from "../components/PerformanceCard";
+import { ProfileCard } from "../components/ProfileCard";
 
 
 export function Home() {
@@ -57,8 +58,11 @@ export function Home() {
             />
           </section>
 
-          <section className="mt-6">
+          <section className="mt-6 grid grid-cols-1 md:grid-cols-2">
             <PerformanceCard />
+            <div className="flex flex-col px-5">
+              <ProfileCard />
+            </div>
           </section>
         </main>
       </div>

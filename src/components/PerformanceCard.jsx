@@ -2,8 +2,8 @@ import { PerformanceChart } from "./PerformanceChart";
 
 export function PerformanceCard(){
     return(
-        <section className="rounded-xl border border-slate-800/60 bg-[#0717b] p-5">
-            <div className="mb-5 flex items-center justify-between">
+        <section className="rounded-xl border border-slate-800/60 bg-[#07172b] p-5"> {/* Card config */}
+            <div className="mb-5 flex items-center justify-between"> {/* Info Config */}
                 <h2 className="text-lg font-semibold text-white ">
                     Seu Desempenho
                 </h2>
