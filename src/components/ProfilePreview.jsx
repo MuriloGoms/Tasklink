@@ -12,7 +12,7 @@ export function ProfilePreview(){
                 <button className='flex items-center gap-1 text-sm text-slate-400 cursor-pointer'>
                 Ver Perfil
                 <ChevronDown size={15}/>
-            </button>
+                </button>
             </div>
 
         </div>
