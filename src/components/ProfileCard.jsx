@@ -9,7 +9,7 @@ export function ProfileCard(){
     const remainingXp = maxXp - currentXp;
 
     return(
-        <section className="rounded-xl border border-slate-800 bg-[#07172b] p-5">
+        <section className="rounded-xl border border-slate-800/60 bg-[#07172b] p-5">
             <div className='flex justify-between'>
                     <span className='text-white text-lg font-semibold pb-1'>
                         Seu Perfil
