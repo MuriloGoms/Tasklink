@@ -3,9 +3,42 @@ import { DashboardCard } from "../components/DashboardCard";
 import { Header } from "../components/Header/Header";
 import { PerformanceCard } from "../components/PerformanceCard";
 import { ProfileCard } from "../components/ProfileCard";
+import ActivitiesInProgress from "../components/activities/ActivitiesInProgress";
 
+const mockActivities = [
+  {
+    id: 1,
+    title: "Seguir perfil no Instagram",
+    description: "Siga o perfil @murilin.chefe no Instagram",
+    type: "instagram",
+    rewardInCents: 350,
+    progress: 80,
+    deadline: "2026-08-10",
+  },
+  {
+    id: 2,
+    title: "Assistir vídeo no YouTube",
+    description: "Assista ao vídeo completo e comente",
+    type: "youtube",
+    rewardInCents: 280,
+    progress: 50,
+    deadline: "2026-08-11",
+  },
+  {
+    id: 3,
+    title: "Responder pesquisa",
+    description: "Pesquisa sobre comportamento do consumidor",
+    type: "survey",
+    rewardInCents: 500,
+    progress: 20,
+    deadline: "2026-07-30",
+  },
+];
 
 export function Home() {
+  function handleViewAllActivities() {
+    console.log("Abrir páginas com todas as atividades");
+  }
   return (
     <div className="relative min-h-screen bg-[#010612]">
       <div className="pointer-events-none absolute inset-0 bg-linear-to-br from-[#06152d] via-[#020b1d] to-[#010612]" />
@@ -23,7 +56,6 @@ export function Home() {
             </p>
           </section>
 
-          
           <section className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
             <DashboardCard
               title="Atividades Concluídas"
@@ -58,10 +90,20 @@ export function Home() {
             />
           </section>
 
-          <section className="mt-6 grid grid-cols-1 md:grid-cols-2">
-            <PerformanceCard />
-            <div className="flex flex-col px-5">
+          <section className="mt-6 grid grid-cols-1 gap-4 xl:grid-cols-2">
+            <div className="min-w-0">
+              <PerformanceCard />
+            </div>
+
+            <div className="min-w-0">
               <ProfileCard />
+            </div>
+
+            <div className="grid min-w-0 grid-cols-1 gap-4 xl:col-span-2 xl:grid-cols-2">
+              <ActivitiesInProgress
+                activities={mockActivities}
+                onViewAll={handleViewAllActivities}
+              />
             </div>
           </section>
         </main>
