@@ -1,16 +1,133 @@
-# React + Vite
+# Tasklink
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+O Tasklink é uma aplicação web criada com o intuito de criar um ciclo social onde as pessoas podem ajudar ou serem ajudadas através das atividades/missões ganhando recompensas por isso. Mas também foi desenvolvido com o objetivo de prática acadêmica, ajudando em pontos importantes sobre o desenvolvimento.
 
-Currently, two official plugins are available:
+O objetivo do projeto é permitir que usuários possa se livrar de ações repetitivas do dia dia, podendo terceirizar essas atividades para pessoas que estejam com tempo livre e afim de ganhar um cápital fácil.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Objetivo do projeto
 
-## React Compiler
+O projeto está sendo desenvolvido com o objetivo de colocar em prática conhecimentos de desenvolvimento front-end, back-end, manipulação de dados, boas práticas e clean code. Além disso há a possibilidade de futuramente aumentar o escopo do projeto, podendo até se tornar uma negócio rentável.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Durante o desenvolvimento, serão trabalhados conceitos como:
 
-## Expanding the Oxlint configuration
+* Criação de interfaces responsivas;
+* Componentização com React;
+* Estilização com Tailwind CSS;
+* Gerenciamento de dados;
+* Integração com APIs;
+* Autenticação de usuários;
+* Persistência de informações em banco de dados;
+* Boas práticas;
+* Vercionamento de código
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Funcionalidades planejadas
+
+* Cadastro e autenticação de usuários (JWT);
+* Criação e gerenciamento de tarefas;
+* Visualização de tarefas pendentes;
+* Acompanhamento de desempenho;
+* Sistema de pontos ou saldo;
+* Exibição de informações do perfil;
+* Barra de progresso do usuário;
+* Dashboard com indicadores;
+* Histórico de atividades;
+* Integração com banco de dados.
+
+## Tecnologias utilizadas
+
+* React;
+* JavaScript;
+* Tailwind CSS;
+* Vite;
+* React Icons;
+* Node.js
+* PostgresSQL
+* Biblioteca de gráficos;
+* Git e GitHub.
+
+Outras tecnologias poderão ser adicionadas durante o desenvolvimento.
+
+## Estado atual
+
+Atualmente, o projeto está na fase de desenvolvimento inicial, contando apenas com a parte visual da home.
+
+Já foram desenvolvidos ou iniciados:
+
+* Sidebar de navegação;
+* Header da aplicação;
+* Card de saldo;
+* Área de perfil;
+* Cards de indicadores;
+* Card de desempenho;
+* Gráfico de desempenho;
+* Barra de progresso;
+* Card de tarefas pendentes.
+
+Neste momento, os dados apresentados na interface são provisórios. Futuramente, essas informações serão obtidas por meio de uma API e de um banco de dados.
+
+## Como executar o projeto
+
+Clone o repositório:
+
+```bash
+git clone URL_DO_REPOSITORIO
+```
+
+Acesse a pasta do projeto:
+
+```bash
+cd tasklink
+```
+
+Instale as dependências:
+
+```bash
+npm install
+```
+
+Execute o ambiente de desenvolvimento:
+
+```bash
+npm run dev
+```
+
+Depois, abra no navegador o endereço exibido pelo Vite.
+
+## Organização do projeto
+
+```text
+src/
+├── assets/
+├── components/
+├── pages/
+├── services/
+├── App.jsx
+└── main.jsx
+```
+
+A pasta `components` contém os elementos reutilizáveis da interface, como cards, sidebar, header e itens de atividade.
+
+A pasta `pages` contém as páginas completas da aplicação, como a página inicial e o dashboard.
+
+A pasta `services` será utilizada futuramente para organizar a comunicação com APIs.
+
+## Próximos passos
+
+* Finalizar a interface do dashboard;
+* Melhorar a responsividade;
+* Criar novas páginas;
+* Implementar o formulário de criação de tarefas;
+* Adicionar navegação entre páginas;
+* Criar o back-end;
+* Integrar o projeto com um banco de dados;
+* Substituir os dados provisórios por dados reais;
+* Implementar autenticação;
+* Realizar testes.
+
+## Autor
+
+Projeto desenvolvido por [Murilo Gomes].
+
+## Status
+
+Em desenvolvimento.
