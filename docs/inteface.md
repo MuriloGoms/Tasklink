@@ -15,9 +15,13 @@ O dashboard é dividido em:
 
 ## Sidebar
 
+![Sidebar](./images/Sidebardocs.png)
+
 Responsável pela navegação entre as páginas da aplicação.
 
 ## Header
+
+![Header](./images/Headerdocs.png)
 
 Apresenta:
 
@@ -27,6 +31,7 @@ Apresenta:
 - Informações do perfil.
 
 ## Card de tarefas pendentes
+![CardAtividadesPendentes](./images/AtividadesPendentesdocs.png)
 
 Exibe uma lista resumida das atividades que ainda precisam ser concluídas.
 

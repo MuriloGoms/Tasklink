@@ -111,6 +111,8 @@ A pasta `pages` contém as páginas completas da aplicação, como a página ini
 
 A pasta `services` será utilizada futuramente para organizar a comunicação com APIs.
 
+Veja a documentação completa em `docs/`
+
 ## Próximos passos
 
 * Finalizar a interface do dashboard;
