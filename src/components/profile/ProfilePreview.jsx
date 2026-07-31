@@ -1,5 +1,5 @@
 import { ChevronDown } from 'lucide-react'
-import profileAvatar from '../assets/shhh.jpg'
+import profileAvatar from '../../assets/shhh.jpg'
 
 export function ProfilePreview(){
     return(
