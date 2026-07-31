@@ -7,7 +7,7 @@ export default function ActivitiesInProgress({
   onViewAll,
 }) {
   return (
-    <section className="rounded-2xl border border-white/10 bg-[#07172c]/90 p-5">
+    <section className="rounded-2xl border border-slate-800/60 bg-[#07172c]/90 p-5">
       <header className="flex items-center justify-between border-b border-white/5 pb-4">
         <h2 className="text-lg font-semibold text-white">
           Atividades em Andamento

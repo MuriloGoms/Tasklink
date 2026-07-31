@@ -1,5 +1,5 @@
 import { ChevronDown, Flame, MapPin, Star, Wallet } from 'lucide-react'
-import profileAvatar from '../assets/shhh.jpg'
+import profileAvatar from '../../assets/shhh.jpg'
 import { ProfileStats } from './ProfileStats';
 
 export function ProfileCard(){
@@ -15,7 +15,7 @@ export function ProfileCard(){
                         Seu Perfil
                     </span>
 
-                    <span className='text-blue-500 cursor-pointer'>
+                    <span className='text-blue-400 hover:text-blue-300 text-sm font-medium cursor-pointer'>
                         Ver perfil completo
                     </span>
                 </div>

@@ -2,7 +2,7 @@ import { Search } from "lucide-react"
 import { BalanceCard } from "../BalanceCard"
 import { NotifyButtom } from "../NotifyButtom"
 import { GiftButtom } from "../GiftButtom"
-import { ProfilePreview } from "../ProfilePreview"
+import { ProfilePreview } from "../profile/ProfilePreview"
 
 export function Header(){
     return(
