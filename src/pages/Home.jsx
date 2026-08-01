@@ -3,7 +3,8 @@ import { DashboardCard } from "../components/DashboardCard";
 import { Header } from "../components/Header/Header";
 import { PerformanceCard } from "../components/PerformanceCard";
 import { ProfileCard } from "../components/profile/ProfileCard";
-import ActivitiesInProgress from "../components/activities/ActivitiesInProgress";
+import { ActivitiesInProgress } from "../components/activities/ActivitiesInProgress";
+import { ActivitiesCompleted } from "../components/activities/ActivitiesCompleted";
 
 const mockActivities = [
   {
@@ -34,6 +35,45 @@ const mockActivities = [
     deadline: "2026-07-30",
   },
 ];
+
+const completedAcitivity = [
+  {
+    id: 1,
+    title: "Curtir vídeo no Tiktok",
+    description: "Curta o vídeo e deixe um comentário",
+    type: "tiktok",
+    rewardInCents: 250,
+    state: "Concluido",
+    endDate: "2026-05-10",
+  },
+  {
+    id: 2,
+    title: "Compartilhar post no X (Twitter)",
+    description: "Compartilhe o post na sua conta",
+    type: "twitter",
+    rewardInCents: 300,
+    state: "Concluido",
+    endDate: "2026-03-20",
+  },
+  {
+    id: 3,
+    title: "Avaliar aplicativo",
+    description: "Avalie o app com 5 estrelas na loja",
+    type: "rate",
+    rewardInCents: 400,
+    state: "Concluido",
+    endDate: "2026-02-08",
+  },
+  {
+    id: 4,
+    title: "Assistir vídeo no Youtube",
+    description: "Assita o vídeo completo",
+    type: "youtube",
+    rewardInCents: 280,
+    state: "Concluido",
+    endDate: "2026-07-05",
+  }
+]
 
 export function Home() {
   function handleViewAllActivities() {
@@ -104,6 +144,9 @@ export function Home() {
                 activities={mockActivities}
                 onViewAll={handleViewAllActivities}
               />
+              <ActivitiesCompleted 
+              activities={completedAcitivity} 
+              onViewAll={handleViewAllActivities}/>
             </div>
           </section>
         </main>

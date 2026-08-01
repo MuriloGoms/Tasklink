@@ -61,7 +61,8 @@ Já foram desenvolvidos ou iniciados:
 * Card de desempenho;
 * Gráfico de desempenho;
 * Barra de progresso;
-* Card de tarefas pendentes.
+* Card de tarefas pendentes;
+* Card de tarefas concluídas.
 
 Neste momento, os dados apresentados na interface são provisórios. Futuramente, essas informações serão obtidas por meio de uma API e de um banco de dados.
 
@@ -115,7 +116,6 @@ Veja a documentação completa em `docs/`
 
 ## Próximos passos
 
-* Finalizar a interface do dashboard;
 * Melhorar a responsividade;
 * Criar novas páginas;
 * Implementar o formulário de criação de tarefas;
