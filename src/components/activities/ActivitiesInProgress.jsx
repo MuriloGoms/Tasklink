@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { ActivityItem } from "./ActivityItem";
 
-export default function ActivitiesInProgress({
+export function ActivitiesInProgress({
   activities = [],
   isLoading = false,
   onViewAll,
