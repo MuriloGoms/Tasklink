@@ -39,7 +39,7 @@ Durante o desenvolvimento, serão trabalhados conceitos como:
 * JavaScript;
 * Tailwind CSS;
 * Vite;
-* React Icons;
+* Lucid Icons;
 * Node.js
 * PostgresSQL
 * Biblioteca de gráficos;
@@ -62,7 +62,8 @@ Já foram desenvolvidos ou iniciados:
 * Gráfico de desempenho;
 * Barra de progresso;
 * Card de tarefas pendentes;
-* Card de tarefas concluídas.
+* Card de tarefas concluídas;
+* Layout da página de login.
 
 Neste momento, os dados apresentados na interface são provisórios. Futuramente, essas informações serão obtidas por meio de uma API e de um banco de dados.
 

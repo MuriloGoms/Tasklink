@@ -1,10 +1,11 @@
 import { Clipboard, ClipboardCheck, Gem, Trophy } from "lucide-react";
-import { DashboardCard } from "../components/DashboardCard";
-import { Header } from "../components/Header/Header";
-import { PerformanceCard } from "../components/PerformanceCard";
-import { ProfileCard } from "../components/profile/ProfileCard";
+import { DashboardCard } from "../components/dashboard/DashboardCard";
+import { PerformanceCard } from "../components/dashboard/PerformanceCard";
 import { ActivitiesInProgress } from "../components/activities/ActivitiesInProgress";
 import { ActivitiesCompleted } from "../components/activities/ActivitiesCompleted";
+import { Header } from "../components/layout/Header";
+import { ProfileCard } from "../components/dashboard/ProfileCard";
+
 
 const mockActivities = [
   {

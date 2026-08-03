@@ -1,8 +1,8 @@
 import { Search } from "lucide-react"
-import { BalanceCard } from "../BalanceCard"
-import { NotifyButtom } from "../NotifyButtom"
-import { GiftButtom } from "../GiftButtom"
-import { ProfilePreview } from "../profile/ProfilePreview"
+import { BalanceCard } from "../dashboard/BalanceCard"
+import { NotifyButtom } from "../ui/NotifyButtom"
+import { GiftButtom } from "../ui/GiftButtom"
+import { ProfilePreview } from "../dashboard/ProfilePreview"
 
 export function Header(){
     return(
