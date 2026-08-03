@@ -1,18 +1,18 @@
-import { useState } from 'react'
-import { Sidebar } from './components/Sidebar.jsx'
-import { Home } from './pages/Home.jsx'
+import { Home } from "./pages/Home.jsx";
+import { Routes, Route } from "react-router";
+import { DashboardLayout } from "./components/layout/DashboardLayout.jsx";
+import { Login } from "./pages/Login.jsx";
 
 function App() {
-
   return (
-    <div className='min-h-screen bg-[#020b1d] text-white'>
-      <Sidebar />
+    <Routes>
+      <Route path="/Login" element={<Login />} />
 
-      <main className='min-h-screen pl-64'>
-        <Home />
-      </main>
-    </div>
-  )
+      <Route element={<DashboardLayout />}>
+        <Route path="/" element={<Home />} />
+      </Route>
+    </Routes>
+  );
 }
 
-export default App
+export default App;
