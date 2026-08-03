@@ -1,5 +1,5 @@
 import {Home, Search, ClipboardList, Wallet, History, Users, Mail, BarChart3, Gift, Shield, Headphones, User, Headset, Icon} from "lucide-react";
-import LogoBlackBg from '../assets/Logo_fundo_transparente.png';
+import LogoBlackBg from '../../assets/Logo_fundo_transparente.png';
 
 const menuItems = [
     {label: "Início", icon: Home},
