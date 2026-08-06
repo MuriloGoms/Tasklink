@@ -9,13 +9,13 @@ import {
 } from "recharts";
 
 const perfomanceData = [
-  { day: "seg", value: 80 },
-  { day: "ter", value: 43 },
-  { day: "qua", value: 79 },
-  { day: "qui", value: 58 },
-  { day: "sex", value: 79 },
-  { day: "sab", value: 90 },
-  { day: "dom", value: 70 },
+  { day: "Segunda", value: 80 },
+  { day: "Terça", value: 43 },
+  { day: "Quarta", value: 79 },
+  { day: "Quinta", value: 58 },
+  { day: "Sexta", value: 79 },
+  { day: "Sábado", value: 90 },
+  { day: "Domingo", value: 70 },
 ];
 export function PerformanceChart() {
   return (
