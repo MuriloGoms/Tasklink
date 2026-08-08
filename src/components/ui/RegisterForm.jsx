@@ -3,13 +3,34 @@ import YoutubeIcon from "../../assets/youtube_fundo_transparente.png";
 import InstagramIcon from "../../assets/instagram_fundo_transparente.png";
 import { useState } from "react";
 import { useNavigate } from "react-router";
+import { Toast } from "./Toast";
 
 export function RegisterForm({ onGoToLogin }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-
   const navigate = useNavigate();
+
+  const [notification, setNotification] = useState({
+    message: "",
+    type: "success",
+    visible: false,
+  });
+
+  function showNotification(message, type = "success"){
+    setNotification({
+      message,
+      type,
+      visible: true,
+    });
+
+    setTimeout(() => {
+      setNotification((previous) => ({
+        ...previous,
+        visible: false,
+      }));
+    }, 3000);
+  }
 
   async function handleRegister(event){
     event.preventDefault();
@@ -32,18 +53,33 @@ export function RegisterForm({ onGoToLogin }) {
       const data = await response.json();
 
       if(!response.ok){
-        console.log(data);
-        return;
+        showNotification(data.message, "error")
       }
-      navigate("/login");
+
+      showNotification(data.message, "success")
+
+      setTimeout(() => {
+        onGoToLogin();
+      }, 1000);
     }
     catch (error){
-      console.error("Erro ao cadastrar o usuário.", error);
+      showNotification("Erro ao cadastrar usuário.", "error");
     }
   }
 
   return (
     <div className="w-full max-w-107.5 rounded-xl border border-white/10 bg-white/2.5 p-8">
+      <Toast 
+      message={notification.message}
+      type={notification.type}
+      visible={notification.visible}
+      onClose={() => 
+        setNotification((previous) => ({
+          ...previous,
+          visible: false,
+        }))
+      }
+      />
       <h2 className="text-3xl text-center font-bold text-white">
         Crie sua conta Gratuita
       </h2>
