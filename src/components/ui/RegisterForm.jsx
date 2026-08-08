@@ -1,13 +1,47 @@
 import { User, ChartLine, Clipboard, Gift, Mail, Lock } from "lucide-react";
 import YoutubeIcon from "../../assets/youtube_fundo_transparente.png";
 import InstagramIcon from "../../assets/instagram_fundo_transparente.png";
+import { useState } from "react";
+import { useNavigate } from "react-router";
 
 export function RegisterForm({ onGoToLogin }) {
-  function handleLogin(event) {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const navigate = useNavigate();
+
+  async function handleRegister(event){
     event.preventDefault();
 
-    navigate("/");
+    try{
+      const response = await fetch(
+        "http://localhost:3000/users/register",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+
+          body: JSON.stringify({
+            name, email, password,
+          }),
+        }
+      );
+
+      const data = await response.json();
+
+      if(!response.ok){
+        console.log(data);
+        return;
+      }
+      navigate("/login");
+    }
+    catch (error){
+      console.error("Erro ao cadastrar o usuário.", error);
+    }
   }
+
   return (
     <div className="w-full max-w-107.5 rounded-xl border border-white/10 bg-white/2.5 p-8">
       <h2 className="text-3xl text-center font-bold text-white">
@@ -18,7 +52,7 @@ export function RegisterForm({ onGoToLogin }) {
         Digite suas credenciais para criar sua conta
       </p>
 
-      <form onSubmit={handleLogin} className="mt-8">
+      <form onSubmit={handleRegister} className="mt-8">
         <div className="space-y-5">
           {/* Name input */}
 
@@ -28,6 +62,8 @@ export function RegisterForm({ onGoToLogin }) {
             <input
               type="text"
               name="name"
+              value={name}
+              onChange={(event) => {setName(event.target.value)}}
               required
               placeholder=" "
               className="peer w-full rounded-lg border border-slate-600 bg-[#0f172a] px-3 py-3 text-white outline-none transition duration-300 focus:border-[#38bdf8]"
@@ -49,6 +85,8 @@ export function RegisterForm({ onGoToLogin }) {
             <input
               type="email"
               name="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
               required
               placeholder=" "
               className="peer w-full rounded-lg border border-slate-600 bg-[#0f172a] px-3 py-3 text-white outline-none transition duration-300 focus:border-[#38bdf8]"
@@ -69,6 +107,8 @@ export function RegisterForm({ onGoToLogin }) {
             <input
               type="password"
               name="password"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
               required
               placeholder=" "
               className="peer w-full rounded-lg border border-slate-600 bg-[#0f172a] px-3 py-3 text-white outline-none transition duration-300 focus:border-[#38bdf8]"
@@ -104,7 +144,7 @@ export function RegisterForm({ onGoToLogin }) {
           </div>
 
           <button
-            type="submite"
+            type="submit"
             className="w-full bg-blue-700 h-10 rounded-lg font-semibold transition-colors hover:bg-blue-500 cursor-pointer"
           >
             Entrar
