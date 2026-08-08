@@ -1,12 +1,43 @@
 import { ChartLine, Clipboard, Gift, Mail, Lock } from "lucide-react";
 import YoutubeIcon from "../../assets/youtube_fundo_transparente.png";
 import InstagramIcon from "../../assets/instagram_fundo_transparente.png";
+import { useState } from "react";
+import { useNavigate } from "react-router";
 
 export function LoginForm({ onGoToRegister }) {
-  function handleLogin(event) {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const navigate = useNavigate();
+
+  async function handleLogin(event) {
     event.preventDefault();
 
-    navigate("/");
+    try {
+      const response = await fetch(
+        "http://localhost:3000/users/login",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+
+          body: JSON.stringify({
+            email, password,
+          }),
+        }
+      );
+      const data = await response.json();
+
+      if(!response.ok){
+        console.log(data);
+      }
+
+      navigate("/");
+    }
+    catch (error) {
+      console.error("Não foi possível realizar o login.", error)
+    }
   }
   return (
     <div className="w-full max-w-107.5 rounded-xl border border-white/10 bg-white/2.5 p-8">
@@ -26,6 +57,8 @@ export function LoginForm({ onGoToRegister }) {
             <input
               type="email"
               name="email"
+              value={email}
+              onChange={(event) => {setEmail(event.target.value)}}
               required
               placeholder=" "
               className="peer w-full rounded-lg border border-slate-600 bg-[#0f172a] px-3 py-3 text-white outline-none transition duration-300 focus:border-[#38bdf8]"
@@ -45,6 +78,8 @@ export function LoginForm({ onGoToRegister }) {
             <input
               type="password"
               name="password"
+              value={password}
+              onChange={(event) => {setPassword(event.target.value)}}
               required
               placeholder=" "
               className="peer w-full rounded-lg border border-slate-600 bg-[#0f172a] px-3 py-3 text-white outline-none transition duration-300 focus:border-[#38bdf8]"
@@ -58,7 +93,7 @@ export function LoginForm({ onGoToRegister }) {
             </label>
           </div>
 
-          <div className="py-5 flex items-center justify-between">
+          <div className="py-3 flex items-center justify-between">
             <label className="flex cursor-pointer items-center gap-2 text-sm text-gray-400">
               <input
                 type="checkbox"
@@ -66,25 +101,25 @@ export function LoginForm({ onGoToRegister }) {
                 className="size-4 cursor-pointer rounded border border-white/10 bg-black/20 accent-blue-600"
               />
 
-              <span>Lembrar-me</span>
+              <span>Lembre de mim</span>
             </label>
 
             <a
               href="/forgot-password"
-              className="text-sm text-blue-500 transition-colors hover:text-blue-400"
+              className="text-sm text-blue-500 transition-colors hover:text-blue-400 font-semibold"
             >
               Esqueceu sua senha?
             </a>
           </div>
 
           <button
-            type="submite"
+            type="submit"
             className="w-full bg-blue-700 h-10 rounded-lg font-semibold transition-colors hover:bg-blue-500 cursor-pointer"
           >
             Entrar
           </button>
 
-          <div className="mt-6">
+          <div className="mt-3">
             <div className="flex items-center gap-4">
               <div className="h-px flex-1 bg-white/10" />
 
@@ -124,7 +159,7 @@ export function LoginForm({ onGoToRegister }) {
               <button
                 type="button"
                 onClick={onGoToRegister}
-                className="font-semibold text-blue-600 hover:underline"
+                className="font-semibold text-blue-500 hover:underline cursor-pointer hover:text-blue-400"
               >
                 Fazer cadastro
               </button>
