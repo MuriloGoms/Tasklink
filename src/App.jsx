@@ -1,15 +1,16 @@
 import { Home } from "./pages/Home.jsx";
-import { Routes, Route } from "react-router";
+import { Routes, Route, Navigate, replace } from "react-router";
 import { DashboardLayout } from "./components/layout/DashboardLayout.jsx";
 import { Login } from "./pages/Login.jsx";
 
 function App() {
   return (
     <Routes>
-      <Route path="/login" element={<Login />} />
+      <Route path="/" element={<Navigate to="/login" replace/>} />
 
       <Route element={<DashboardLayout />}>
-        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/home" element={<Home />} />
       </Route>
     </Routes>
   );

@@ -51,13 +51,15 @@ export function LoginForm({ onGoToRegister }) {
       const data = await response.json();
 
       if(!response.ok){
-        showNotification(data.message, "error")
+        showNotification(data.message, "error");
+        return;
       }
 
+      console.log(data)
       showNotification(data.message, "success")
 
       setTimeout(() => {
-        navigate("/");
+        navigate("/home");
       }, 1000);
       
     }
@@ -95,7 +97,7 @@ export function LoginForm({ onGoToRegister }) {
               type="email"
               name="email"
               value={email}
-              onChange={(event) => {setEmail(event.target.value)}}
+              onChange={(event) => setEmail(event.target.value)}
               required
               placeholder=" "
               className="peer w-full rounded-lg border border-slate-600 bg-[#0f172a] px-3 py-3 text-white outline-none transition duration-300 focus:border-[#38bdf8]"
@@ -116,7 +118,7 @@ export function LoginForm({ onGoToRegister }) {
               type="password"
               name="password"
               value={password}
-              onChange={(event) => {setPassword(event.target.value)}}
+              onChange={(event) => setPassword(event.target.value)}
               required
               placeholder=" "
               className="peer w-full rounded-lg border border-slate-600 bg-[#0f172a] px-3 py-3 text-white outline-none transition duration-300 focus:border-[#38bdf8]"

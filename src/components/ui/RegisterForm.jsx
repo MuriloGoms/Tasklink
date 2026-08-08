@@ -9,6 +9,7 @@ export function RegisterForm({ onGoToLogin }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   const navigate = useNavigate();
 
   const [notification, setNotification] = useState({
@@ -34,8 +35,12 @@ export function RegisterForm({ onGoToLogin }) {
 
   async function handleRegister(event){
     event.preventDefault();
-
     try{
+      if(password !== confirmPassword){
+        showNotification("As senhas não são iguais", "error");
+        return;
+      }
+
       const response = await fetch(
         "http://localhost:3000/users/register",
         {
@@ -45,7 +50,7 @@ export function RegisterForm({ onGoToLogin }) {
           },
 
           body: JSON.stringify({
-            name, email, password,
+            name, email, password, confirmPassword,
           }),
         }
       );
@@ -53,9 +58,11 @@ export function RegisterForm({ onGoToLogin }) {
       const data = await response.json();
 
       if(!response.ok){
-        showNotification(data.message, "error")
+        showNotification(data.message ||"Erro ao cadastrar usuario", "error");
+        return;
       }
 
+      console.log(data)
       showNotification(data.message, "success")
 
       setTimeout(() => {
@@ -63,6 +70,7 @@ export function RegisterForm({ onGoToLogin }) {
       }, 1000);
     }
     catch (error){
+      console.log(error)
       showNotification("Erro ao cadastrar usuário.", "error");
     }
   }
@@ -99,7 +107,7 @@ export function RegisterForm({ onGoToLogin }) {
               type="text"
               name="name"
               value={name}
-              onChange={(event) => {setName(event.target.value)}}
+              onChange={(event) => setName(event.target.value)}
               required
               placeholder=" "
               className="peer w-full rounded-lg border border-slate-600 bg-[#0f172a] px-3 py-3 text-white outline-none transition duration-300 focus:border-[#38bdf8]"
@@ -165,7 +173,9 @@ export function RegisterForm({ onGoToLogin }) {
 
             <input
               type="password"
-              name="password"
+              name="confirmPassword"
+              value={confirmPassword}
+              onChange={(event) => setConfirmPassword(event.target.value)}
               required
               placeholder=" "
               className="peer w-full rounded-lg border border-slate-600 bg-[#0f172a] px-3 py-3 text-white outline-none transition duration-300 focus:border-[#38bdf8]"
