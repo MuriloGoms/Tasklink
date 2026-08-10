@@ -2,7 +2,7 @@
 
 O Tasklink é uma aplicação web criada com o intuito de criar um ciclo social onde as pessoas podem ajudar ou serem ajudadas através das atividades/missões ganhando recompensas por isso. Mas também foi desenvolvido com o objetivo de prática acadêmica, ajudando em pontos importantes sobre o desenvolvimento.
 
-O objetivo do projeto é permitir que usuários possa se livrar de ações repetitivas do dia dia, podendo terceirizar essas atividades para pessoas que estejam com tempo livre e afim de ganhar um cápital fácil.
+O objetivo do projeto é permitir que usuários possa se livrar de ações repetitivas do dia dia, podendo terceirizar essas atividades para pessoas que estejam com tempo livre e afim de ganhar um capital fácil.
 
 ## Objetivo do projeto
 
