@@ -4,6 +4,7 @@ import InstagramIcon from "../../assets/instagram_fundo_transparente.png";
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { Toast } from "./Toast";
+import * as AuthService from "../../service/authService.js";
 
 export function LoginForm({ onGoToRegister }) {
   const [email, setEmail] = useState("");
@@ -35,36 +36,28 @@ export function LoginForm({ onGoToRegister }) {
     event.preventDefault();
 
     try {
-      const response = await fetch(
-        "http://localhost:3000/users/login",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
+      const data = await AuthService.login(email, password);
 
-          body: JSON.stringify({
-            email, password,
-          }),
-        }
-      );
-      const data = await response.json();
-
-      if(!response.ok){
-        showNotification(data.message, "error");
-        return;
-      }
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("user", JSON.stringify(data.user))
 
       console.log(data)
       showNotification(data.message, "success")
 
       setTimeout(() => {
         navigate("/home");
-      }, 1000);
+      }, 1500);
       
     }
     catch (error) {
-      showNotification("Não foi possível se comunicar com o servidor.", "error");
+      console.log(error);
+
+      if(error instanceof TypeError){
+        showNotification("Não foi possível se comunicar com o servidor.", "error");
+        return;
+      }
+
+      showNotification(error.message, "error");
     }
   }
   return (

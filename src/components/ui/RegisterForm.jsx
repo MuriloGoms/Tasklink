@@ -4,6 +4,7 @@ import InstagramIcon from "../../assets/instagram_fundo_transparente.png";
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { Toast } from "./Toast";
+import * as UserService from "../../service/userService.js"
 
 export function RegisterForm({ onGoToLogin }) {
   const [name, setName] = useState("");
@@ -41,26 +42,7 @@ export function RegisterForm({ onGoToLogin }) {
         return;
       }
 
-      const response = await fetch(
-        "http://localhost:3000/users/register",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-
-          body: JSON.stringify({
-            name, email, password, confirmPassword,
-          }),
-        }
-      );
-
-      const data = await response.json();
-
-      if(!response.ok){
-        showNotification(data.message ||"Erro ao cadastrar usuario", "error");
-        return;
-      }
+      const data = UserService.register(name, email, password, confirmPassword);
 
       console.log(data)
       showNotification(data.message, "success")
@@ -236,7 +218,7 @@ export function RegisterForm({ onGoToLogin }) {
               <button
                 type="button"
                 onClick={onGoToLogin}
-                className="font-semibold text-blue-600 hover:underline"
+                className="font-semibold text-blue-500 hover:underline hover:text-blue-400 cursor-pointer"
               >
                 Voltar ao login
               </button>
