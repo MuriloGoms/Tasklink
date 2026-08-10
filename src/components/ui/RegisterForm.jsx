@@ -42,7 +42,7 @@ export function RegisterForm({ onGoToLogin }) {
         return;
       }
 
-      const data = UserService.register(name, email, password, confirmPassword);
+      const data = await UserService.register(name, email, password, confirmPassword);
 
       console.log(data)
       showNotification(data.message, "success")
@@ -53,7 +53,7 @@ export function RegisterForm({ onGoToLogin }) {
     }
     catch (error){
       console.log(error)
-      showNotification("Erro ao cadastrar usuário.", "error");
+      showNotification("Esse email já está cadastrado.", "error");
     }
   }
 
