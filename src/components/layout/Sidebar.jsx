@@ -1,17 +1,18 @@
 import {Home, Search, ClipboardList, Wallet, History, Users, Mail, BarChart3, Gift, Shield, Headphones, User, Headset, Icon} from "lucide-react";
 import LogoBlackBg from '../../assets/Logo_fundo_transparente.png';
+import { NavLink } from "react-router";
 
 const menuItems = [
-    {label: "Início", icon: Home},
-    {label: "Explorar Missões", icon: Search},
-    {label: "Minhas Missões", icon: ClipboardList},
-    {label: "Carteira", icon: Wallet },
-    {label: "Histórico", icon: History},
-    {label: "Amigos", icon: User},
-    {label: "Mensagens", icon: Mail},
-    {label: "Ranking", icon: BarChart3},
-    {label: "Recompensas", icon: Gift},
-    {label: "Assinatura", icon: Shield},
+    {label: "Início", icon: Home, path: "/Home"},
+    {label: "Explorar Missões", icon: Search, path: "/Search_Mission"},
+    {label: "Minhas Missões", icon: ClipboardList, path: "/My_Mission"},
+    {label: "Carteira", icon: Wallet, path: "/Wallet"},
+    {label: "Histórico", icon: History, path: "/Historic"},
+    {label: "Amigos", icon: User, path: "/Friends"},
+    {label: "Mensagens", icon: Mail, path: "/Message"},
+    {label: "Ranking", icon: BarChart3, path: "/Ranking"},
+    {label: "Recompensas", icon: Gift, path: "/Reward"},
+    {label: "Assinatura", icon: Shield, path: "/Plans"},
 ];
 
 export function Sidebar(){
@@ -31,11 +32,15 @@ export function Sidebar(){
                     const Icon = item.icon
 
                     return(
-                        <button key={item.label} className={`flex w-full items-center gap-4 rouded-xl px-4 py-3 text-left text-sm transition-colors rounded-md ${
-                            isActive ? "bg-blue-700 cursor-pointer" : "text-slate-300 hover:bg-white/5 hover:text-white cursor-pointer"}`}>
+                        <NavLink 
+                        key={item.label} 
+                        to={item.path} 
+                        className={({ isActive }) =>
+                            `flex w-full items-center gap-4 rouded-xl px-4 py-3 text-left text-sm transition-colors rounded-md ${
+                            isActive ? "bg-blue-700 cursor-pointer text-white" : "text-slate-300 hover:bg-white/5 hover:text-white cursor-pointer"}`}>
                                 <Icon size={20}/>
                                 <span>{item.label}</span>
-                        </button>
+                        </NavLink>
                     )
                 })}
             </nav>

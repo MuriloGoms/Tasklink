@@ -3,6 +3,7 @@ import { Routes, Route, Navigate, replace } from "react-router";
 import { DashboardLayout } from "./components/layout/DashboardLayout.jsx";
 import { Login } from "./pages/Login.jsx";
 import { ProtectedRoute } from "./routes/ProtectedRoute.jsx";
+import SearchMission from "./pages/SearchMission.jsx";
 
 function App() {
   return (
@@ -11,6 +12,7 @@ function App() {
       <Route path="/login" element={<Login />} />
 
       <Route element={<DashboardLayout />}>
+        <Route path="/Search_Mission" element={<SearchMission />}/>
         <Route path="/home" element={
           <ProtectedRoute >
             <Home />

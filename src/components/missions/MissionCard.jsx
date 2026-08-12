@@ -1,0 +1,85 @@
+import { Clock } from "lucide-react";
+
+export function MissionCard({
+  icon: Icon,
+  title,
+  description,
+  type,
+  typeColor = "text-blue-400 bg-blue-500/10",
+  iconColor = "text-blue-500",
+  iconBackground = "bg-blue-500/10",
+  reward,
+  progress,
+  deadline,
+  deadlineExpired = false,
+}) {
+  return (
+    <div
+      className="grid grid-cols-[1.8fr_0.8fr_0.9fr_0.9fr] items-center gap-5 rounded-xl border border-slate-800 bg-[#071827] px-5 py-4 transition-all duration-300 hover:border-slate-700 hover:bg-[#0a1e30]"
+    >
+      {/* Informações da missão */}
+      <div className="flex items-center gap-4">
+        <div
+          className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-xl
+            ${iconBackground}
+          `}
+        >
+          <Icon size={30} className={iconColor} />
+        </div>
+
+        <div className="flex flex-col gap-1">
+          <h3 className="font-semibold text-white">{title}</h3>
+
+          <p className="text-sm text-slate-400">{description}</p>
+
+          <div>
+            <span
+              className={`inline-flex rounded-md px-2 py-1 text-xs ${typeColor}`}>
+              {type}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Recompensa */}
+      <div>
+        <p className="text-lg font-semibold text-white">{reward}</p>
+
+        <span className="text-xs text-slate-500">Recompensa</span>
+      </div>
+
+      {/* Progresso */}
+      <div className="flex flex-col gap-2">
+        <span className="text-sm font-medium text-white">{progress}%</span>
+
+        <div className="h-2 w-full overflow-hidden rounded-full bg-slate-800">
+          <div
+            className="h-full rounded-full bg-blue-500 transition-all duration-500"
+            style={{
+              width: `${progress}%`,
+            }}
+          />
+        </div>
+      </div>
+
+      {/* Prazo + botão */}
+      <div className="flex flex-col items-end gap-2">
+        <div className="flex items-center gap-1 text-xs text-slate-400">
+          <Clock size={13} />
+
+          <span>Entrega até</span>
+        </div>
+
+        <span
+          className={`text-sm font-medium ${deadlineExpired ? "text-red-400" : "text-white"}`}
+        >
+          {deadline}
+        </span>
+
+        <button className="rounded-lg bg-blue-600 px-5 py-2 text-sm font-medium text-white transition hover:bg-blue-500 active:scale-95">
+          Aceitar Missão
+        </button>
+      </div>
+    </div>
+  );
+}
