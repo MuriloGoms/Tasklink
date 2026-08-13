@@ -57,7 +57,7 @@ export function MyMission() {
   ];
 
   //Provisório, futuramente puxar dados da API
-  const missions = [
+  const missions = [ // Adicionar "status" pro filtro no MyMission page
     {
       id: 1,
       icon: Users,
@@ -173,15 +173,18 @@ export function MyMission() {
 
       <main className="min-h-screen px-8 py-7">
 
-        <div
-          className="grid grid-cols-[minmax(0,2.1fr)_minmax(320px,1fr)] gap-8"
-        >
-
+        <div className="grid grid-cols-[minmax(0,2.1fr)_minmax(320px,1fr)] gap-8">
           <section>
             <div>
-              <h1 className="text-[27px] font-bold text-white">
-                Minhas Missões
-              </h1>
+                <div className="flex space justify-between">
+                    <h1 className="text-[27px] font-bold text-white">
+                        Minhas Missões
+                    </h1>
+
+                    <button className="bg-blue-600 px-4 py-3 text-sm font-medium text-white rounded-lg hover:bg-blue-500">
+                        + Criar missão
+                    </button>
+                </div>        
 
               <p className="mt-1 text-[15px] text-slate-400">
                 Gerencie e acompanhe todas as missões ativas.
@@ -215,7 +218,7 @@ export function MyMission() {
 
               {filteredMissions.length === 0 && (
                 <div
-                  className="flex min-h-40 items-center justify-center rounded-xl border border-slate-800 bg-[#071827]">
+                  className="flex min-h-40 items-center justify-center rounded-xl border border-slate-800 bg-[#07172b]">
                   <p className="text-slate-400">
                     Nenhuma missão encontrada.
                   </p>
@@ -225,7 +228,7 @@ export function MyMission() {
 
             {/* Carregar mais */}
             <button
-              className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-slate-800 bg-[#071827] py-3 text-sm text-slate-300 transition hover:bg-slate-800/50">
+              className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-slate-800 bg-[#07172b] py-3 text-sm text-slate-300 transition hover:bg-slate-800/50">
               Carregar mais missões
 
               <ChevronDown size={17} />
@@ -233,9 +236,6 @@ export function MyMission() {
           </section>
 
           <aside className="flex flex-col gap-5 mt-38.25">
-
-            
-
 
             <MissionTips title={"Dica para criadores"} tips={tips}/>
  

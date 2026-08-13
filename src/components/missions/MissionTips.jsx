@@ -2,7 +2,7 @@ import { Clock3, CircleCheck, Star } from "lucide-react";
 
 export function MissionTips({ title, tips}) {
   return (
-    <div className="rounded-xl border border-slate-800 bg-[#071827] p-6">
+    <div className="rounded-xl border border-slate-800 bg-[#07172b] p-6">
       <h2 className="mb-6 text-lg font-semibold text-white">{title}</h2>
 
       <div className="flex flex-col gap-6">
