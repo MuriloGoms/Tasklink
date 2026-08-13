@@ -7,6 +7,7 @@ import { MissionProgress } from "../components/missions/MissionProgress";
 import { MissionTips } from "../components/missions/MissionTips";
 
 import {Sidebar} from "../components/layout/Sidebar";
+import { Header } from "../components/layout/Header";
 
 export default function SearchMission() {
   const [selectedCategory, setSelectedCategory] = useState("Todas");
@@ -134,7 +135,8 @@ export default function SearchMission() {
 
   return (
     // Colocar o header
-    <div className="min-h-screen bg-[#020d1b] text-white">
+    <div className="min-h-screen bg-linear-to-br from-[#06152d] via-[#020b1d] to-[#010612] text-white">
+      <Header />
 
       <Sidebar />
 
