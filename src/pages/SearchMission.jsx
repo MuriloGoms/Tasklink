@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import {Search, ClipboardList, Smartphone, Users, Trophy, ChevronDown} from "lucide-react";
+import {Search, ClipboardList, Smartphone, Users, Trophy, ChevronDown, Clock3, CircleCheck, Star} from "lucide-react";
 
 import { MissionCard } from "../components/missions/MissionCard";
 import { MissionProgress } from "../components/missions/MissionProgress";
@@ -22,6 +22,34 @@ export default function SearchMission() {
     "Apps",
     "Indique e Ganhe",
     "Especiais",
+  ];
+
+  const tips = [
+    {
+      icon: Clock3,
+      iconColor: "text-blue-500",
+      background: "bg-blue-500/10",
+      title: "Fique atento aos prazos",
+      description:
+        "Complete as missões dentro do prazo para garantir sua recompensa.",
+    },
+
+    {
+      icon: CircleCheck,
+      iconColor: "text-green-500",
+      background: "bg-green-500/10",
+      title: "Leia as instruções",
+      description:
+        "Leia atentamente os requisitos de cada missão para cumprir corretamente.",
+    },
+
+    {
+      icon: Star,
+      iconColor: "text-yellow-400",
+      background: "bg-yellow-500/10",
+      title: "Seja consistente",
+      description: "Complete missões regularmente e aumente seus ganhos!",
+    },
   ];
 
   //Provisório, futuramente puxar dados da API
@@ -134,13 +162,12 @@ export default function SearchMission() {
   });
 
   return (
-    // Colocar o header
     <div className="min-h-screen bg-linear-to-br from-[#06152d] via-[#020b1d] to-[#010612] text-white">
       <Header />
 
       <Sidebar />
 
-      <main className="ml-64 min-h-screen px-8 py-7">
+      <main className="min-h-screen px-8 py-7">
 
         <div
           className="grid grid-cols-[minmax(0,2.1fr)_minmax(320px,1fr)] gap-8"
@@ -148,11 +175,11 @@ export default function SearchMission() {
 
           <section>
             <div>
-              <h1 className="text-2xl font-bold text-white">
+              <h1 className="text-[27px] font-bold text-white">
                 Explorar Missões
               </h1>
 
-              <p className="mt-1 text-sm text-slate-400">
+              <p className="mt-1 text-[15px] text-slate-400">
                 Descubra novas missões e ganhe recompensas
                 incríveis. Complete atividades e evolua seu
                 perfil!
@@ -164,9 +191,7 @@ export default function SearchMission() {
               {categories.map((category) => (
                 <button
                   key={category}
-                  onClick={() =>
-                    setSelectedCategory(category)
-                  }
+                  onClick={() => setSelectedCategory(category)}
                   className={`rounded-lg border px-4 py-2 text-sm transition-all duration-200 ${
                       selectedCategory === category
                         ? `border-blue-600 bg-blue-600 text-white`
@@ -179,8 +204,7 @@ export default function SearchMission() {
             {/* Missões */}
             <div className="mt-5 flex flex-col gap-3">
               {filteredMissions.map((mission) => (
-                <MissionCard
-                  key={mission.id}
+                <MissionCard key={mission.id}
                   {...mission}
                 />
               ))}
@@ -204,7 +228,7 @@ export default function SearchMission() {
             </button>
           </section>
 
-          <aside className="flex flex-col gap-5">
+          <aside className="flex flex-col gap-5 mt-21.75">
 
             {/* Busca */}
             <div className="relative">
@@ -219,19 +243,13 @@ export default function SearchMission() {
 
               <Search
                 size={19}
-                className="
-                  absolute
-                  right-4
-                  top-1/2
-                  -translate-y-1/2
-                  text-slate-400
-                "
-              />
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"/>
             </div>
 
             <MissionProgress />
-            
-            <MissionTips />
+
+            <MissionTips title={"Dicas"} tips={tips}/>
+ 
           </aside>
         </div>
       </main>

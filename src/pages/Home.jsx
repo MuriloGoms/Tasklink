@@ -86,13 +86,13 @@ export function Home() {
       <div className="relative z-10">
         <Header />
 
-        <main className="px-5 pb-8">
+        <main className="px-8 pb-8">
           <section className="py-8">
             <h2 className="text-[27px] font-bold text-white">
               Bem-vindo de volta, Chefe
             </h2>
 
-            <p className="mt-1 text-[16px] text-slate-400">
+            <p className="mt-1 text-[15px] text-slate-400">
               Complete missões, ganhe recompensas e evolua todos os dias.
             </p>
           </section>

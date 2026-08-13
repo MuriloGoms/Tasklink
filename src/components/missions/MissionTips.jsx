@@ -1,37 +1,9 @@
 import { Clock3, CircleCheck, Star } from "lucide-react";
 
-export function MissionTips() {
-  const tips = [
-    {
-      icon: Clock3,
-      iconColor: "text-blue-500",
-      background: "bg-blue-500/10",
-      title: "Fique atento aos prazos",
-      description:
-        "Complete as missões dentro do prazo para garantir sua recompensa.",
-    },
-
-    {
-      icon: CircleCheck,
-      iconColor: "text-green-500",
-      background: "bg-green-500/10",
-      title: "Leia as instruções",
-      description:
-        "Leia atentamente os requisitos de cada missão para cumprir corretamente.",
-    },
-
-    {
-      icon: Star,
-      iconColor: "text-yellow-400",
-      background: "bg-yellow-500/10",
-      title: "Seja consistente",
-      description: "Complete missões regularmente e aumente seus ganhos!",
-    },
-  ];
-
+export function MissionTips({ title, tips}) {
   return (
     <div className="rounded-xl border border-slate-800 bg-[#071827] p-6">
-      <h2 className="mb-6 text-lg font-semibold text-white">Dicas</h2>
+      <h2 className="mb-6 text-lg font-semibold text-white">{title}</h2>
 
       <div className="flex flex-col gap-6">
         {tips.map((tip) => {
