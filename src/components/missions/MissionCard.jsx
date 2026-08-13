@@ -1,4 +1,4 @@
-import { Clock } from "lucide-react";
+import { Clock, EllipsisIcon } from "lucide-react";
 
 export function MissionCard({
   icon: Icon,
@@ -12,11 +12,11 @@ export function MissionCard({
   progress,
   deadline,
   deadlineExpired = false,
+  showAcceptButton = true,
+  dots = false,
 }) {
   return (
-    <div
-      className="grid grid-cols-[1.8fr_0.8fr_0.9fr_0.9fr] items-center gap-5 rounded-xl border border-slate-800 bg-[#07172b] px-5 py-4 transition-all duration-300 hover:border-slate-700 hover:bg-[#0a1e30]"
-    >
+    <div className="grid grid-cols-[1.8fr_0.8fr_0.9fr_0.9fr] items-center gap-5 rounded-xl border border-slate-800 bg-[#07172b] px-5 py-4 transition-all duration-300 hover:border-slate-700 hover:bg-[#0a1e30]">
       {/* Informações da missão */}
       <div className="flex items-center gap-4">
         <div
@@ -34,7 +34,8 @@ export function MissionCard({
 
           <div>
             <span
-              className={`inline-flex rounded-md px-2 py-1 text-xs ${typeColor}`}>
+              className={`inline-flex rounded-md px-2 py-1 text-xs ${typeColor}`}
+            >
               {type}
             </span>
           </div>
@@ -64,21 +65,34 @@ export function MissionCard({
 
       {/* Prazo + botão */}
       <div className="flex flex-col items-end gap-2">
-        <div className="flex items-center gap-1 text-xs text-slate-400">
-          <Clock size={13} />
+        <div className="flex items-center gap-3">
+          <div className="flex flex-col items-end gap-1">
+            <div className="flex items-center gap-1 text-xs text-slate-400">
+              <Clock size={13} />
+              <span>Entrega até</span>
+            </div>
 
-          <span>Entrega até</span>
+            <span
+              className={`text-sm font-medium ${
+                deadlineExpired ? "text-red-400" : "text-white"
+              }`}
+            >
+              {deadline}
+            </span>
+          </div>
+
+          {dots && (
+            <button className="flex h-8 w-8 items-center justify-center rounded-xl text-slate-400 transition hover:bg-slate-400/10 hover:text-white">
+              <EllipsisIcon size={20} />
+            </button>
+          )}
         </div>
 
-        <span
-          className={`text-sm font-medium ${deadlineExpired ? "text-red-400" : "text-white"}`}
-        >
-          {deadline}
-        </span>
-
-        <button className="rounded-lg bg-blue-600 px-5 py-2 text-sm font-medium text-white transition hover:bg-blue-500 active:scale-95">
-          Aceitar Missão
-        </button>
+        {showAcceptButton && (
+          <button className="rounded-lg bg-blue-600 px-5 py-2 text-sm font-medium text-white transition hover:bg-blue-500 active:scale-95">
+            Aceitar Missão
+          </button>
+        )}
       </div>
     </div>
   );

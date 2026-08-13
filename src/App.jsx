@@ -4,6 +4,7 @@ import { DashboardLayout } from "./components/layout/DashboardLayout.jsx";
 import { Login } from "./pages/Login.jsx";
 import { ProtectedRoute } from "./routes/ProtectedRoute.jsx";
 import SearchMission from "./pages/SearchMission.jsx";
+import { MyMission } from "./pages/MyMission.jsx";
 
 function App() {
   return (
@@ -13,7 +14,7 @@ function App() {
 
       <Route element={<DashboardLayout />}>
         <Route path="/Search_Mission" element={<SearchMission />}/>
-        <Route path="/My_Mission"/>
+        <Route path="/My_Mission" element={< MyMission />}/>
         <Route path="/Wallet" />
         <Route path="/Historic" />
         <Route path="/Friends" />
