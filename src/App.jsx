@@ -13,6 +13,15 @@ function App() {
 
       <Route element={<DashboardLayout />}>
         <Route path="/Search_Mission" element={<SearchMission />}/>
+        <Route path="/My_Mission"/>
+        <Route path="/Wallet" />
+        <Route path="/Historic" />
+        <Route path="/Friends" />
+        <Route path="/Message" />
+        <Route path="/Ranking" />
+        <Route path="/Reward" />
+        <Route path="/Plans" />
+
         <Route path="/home" element={
           <ProtectedRoute >
             <Home />
