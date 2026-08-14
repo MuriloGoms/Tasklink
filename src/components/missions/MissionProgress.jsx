@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 export function MissionProgress() {
   return (
     <div
-      className="rounded-xl border border-slate-800 bg-[#071827] p-6
+      className="rounded-xl border border-slate-800 bg-[#07172b] p-6
       "
     >
       <h2 className="mb-6 text-lg font-semibold text-white">Seu Progresso</h2>
