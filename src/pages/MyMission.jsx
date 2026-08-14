@@ -14,10 +14,10 @@ export function MyMission() {
 
     const categories = [
     "Todas",
-    "Ativas",
     "Em andamento",
     "Concluídas",
     "Pausadas",
+    "Em análise",
     "Rascunhos",
   ];
 
@@ -65,6 +65,7 @@ export function MyMission() {
       description:
         "Siga o perfil @startup.br no Instagram",
       type: "Redes Sociais", // Trocar o type pra funcionar o filtro
+      status: "Concluídas",
       reward: "R$ 3,50",
       progress: 80,
       deadline: "10/08/2026",
@@ -80,6 +81,7 @@ export function MyMission() {
       description:
         "Assista ao vídeo completo e comente",
       type: "Vídeos",
+      status: "Em andamento",
       reward: "R$ 2,80",
       progress: 50,
       deadline: "11/08/2026",
@@ -95,6 +97,7 @@ export function MyMission() {
       description:
         "Pesquisa sobre comportamento do consumidor",
       type: "Pesquisas",
+      status: "Em andamento",
       reward: "R$ 5,00",
       progress: 20,
       deadline: "30/07/2026",
@@ -111,6 +114,7 @@ export function MyMission() {
       description:
         "Baixe o app, abra e use por 3 minutos",
       type: "Apps",
+      status: "Concluídas",
       reward: "R$ 4,20",
       progress: 35,
       deadline: "15/08/2026",
@@ -127,6 +131,7 @@ export function MyMission() {
         "Convide um amigo para se cadastrar",
       type: "Indique e Ganhe",
       reward: "R$ 6,00",
+      status: "Em análise",
       progress: 0,
       deadline: "22/08/2026",
       iconColor: "text-yellow-400",
@@ -142,6 +147,7 @@ export function MyMission() {
       description:
         "Complete 5 missões esta semana",
       type: "Especiais",
+      status: "Em análise",
       reward: "R$ 10,00",
       progress: 60,
       deadline: "17/08/2026",
@@ -156,7 +162,7 @@ export function MyMission() {
   const filteredMissions = missions.filter((mission) => {
     const matchesCategory =
       selectedCategory === "Todas" ||
-      mission.type === selectedCategory;
+      mission.status === selectedCategory;
 
      const matchesSearch = mission.title
       .toLowerCase()
@@ -236,6 +242,8 @@ export function MyMission() {
           </section>
 
           <aside className="flex flex-col gap-5 mt-38.25">
+
+            <MissionProgress />
 
             <MissionTips title={"Dica para criadores"} tips={tips}/>
  
