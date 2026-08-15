@@ -54,8 +54,7 @@ export function ActivitiesCompleted({
         <button
           type="button"
           onClick={onViewAll}
-          className="mt-4 flex w-full items-center justify-between rounded-xl border border-white/10 px-4 py-3 text-left text-sm text-slate-300 transition hover:border-blue-500/40 hover:bg-white/5 hover:text-white"
-        >
+          className="mt-7 flex w-full items-center justify-between rounded-xl border border-white/10 px-4 py-3 text-left text-sm text-slate-300 transition hover:border-blue-500/40 hover:bg-white/5 hover:text-white">
           <span>Ver todas as atividades em andamento</span>
           <ArrowRight size={18} />
         </button>

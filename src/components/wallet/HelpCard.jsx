@@ -30,7 +30,7 @@ export function HelpCard() {
               <Clock3 size={14} className="text-slate-400" />
             )}
 
-            <span className="flex-1 font-semibold text-[12px] text-slate-300 hover:cursor-pointer">
+            <span className="flex-1 font-semibold text-sm text-slate-300 hover:cursor-pointer">
               {question}
             </span>
 

@@ -6,7 +6,7 @@ export function LimitsCard() {
   return (
     <div className="rounded-xl border border-slate-800 bg-[#07162b] p-5">
       <div className="flex items-center gap-2">
-        <h2 className="text-sm font-semibold text-white">Meus limites</h2>
+        <h2 className="text-lg font-semibold text-white">Meus limites</h2>
         <Info size={13} className="text-slate-500" />
       </div>
 

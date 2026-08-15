@@ -55,9 +55,9 @@ export function TransactionCard() {
   return (
     <div className="rounded-xl border border-slate-800 bg-[#07162b]">
       <div className="flex items-center justify-between border-b border-slate-800 px-5 py-4">
-        <h2 className="text-sm font-semibold text-white">Últimas transações</h2>
+        <h2 className="font-semibold text-white">Últimas transações</h2>
 
-        <button className="rounded-md border border-slate-800 px-3 py-1.5 text-xs text-slate-300 transition hover:bg-slate-800">
+        <button className="rounded-md border border-slate-800 px-3 py-1.5 font-medium text-sm text-slate-300 transition hover:bg-slate-800">
           Ver todas
         </button>
       </div>
@@ -77,11 +77,11 @@ export function TransactionCard() {
 
             {/* Informações */}
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-medium text-slate-200">
+              <h5 className="truncate font-medium text-slate-200">
                 {transaction.title}
-              </p>
+              </h5>
 
-              <p className="mt-0.5 truncate text-[12px] text-slate-500">
+              <p className="mt-0.5 truncate text-sm text-slate-500">
                 {transaction.description}
               </p>
             </div>

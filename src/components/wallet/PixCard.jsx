@@ -10,15 +10,15 @@ export function PixCard() {
         </div>
 
         <div>
-          <h3 className="text-sm font-semibold text-white">Sacar via PIX</h3>
+          <h3 className=" font-semibold text-white">Sacar via PIX</h3>
 
-          <p className="mt-1 font-medium text-[12px] leading-relaxed text-slate-400">
+          <p className="mt-1 font-medium text-sm leading-relaxed text-slate-400">
             Saque rápido, seguro e sem taxas.
           </p>
         </div>
       </div>
 
-      <button className="mt-4 flex items-center gap-2 rounded-md bg-blue-600 px-4 py-2 text-xs font-medium text-white transition hover:bg-blue-500">
+      <button className="mt-4 flex items-center gap-2 rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-500">
         <ArrowUpRight size={14} />
         Sacar agora
       </button>

@@ -36,7 +36,7 @@ export function Sidebar(){
                         key={item.label} 
                         to={item.path} 
                         className={({ isActive }) =>
-                            `flex w-full items-center gap-4 rouded-xl px-4 py-3 text-left text-sm transition-colors rounded-md ${
+                            `flex w-full items-center gap-4 rouded-xl px-4 py-3 text-left text-sm rounded-md ${
                             isActive ? "bg-blue-700 cursor-pointer text-white" : "text-slate-300 hover:bg-white/5 hover:text-white cursor-pointer"}`}>
                                 <Icon size={20}/>
                                 <span>{item.label}</span>

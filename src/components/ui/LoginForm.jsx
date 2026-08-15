@@ -146,7 +146,7 @@ export function LoginForm({ onGoToRegister }) {
 
           <button
             type="submit"
-            className="w-full bg-blue-700 h-10 rounded-lg font-semibold transition-colors hover:bg-blue-500 cursor-pointer"
+            className="w-full bg-blue-700 h-10 rounded-lg font-semibold transition-colors hover:bg-blue-500 cursor-pointer active:scale-95"
           >
             Entrar
           </button>
