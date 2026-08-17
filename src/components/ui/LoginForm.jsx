@@ -5,10 +5,12 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 import { Toast } from "./Toast";
 import * as AuthService from "../../service/authService.js";
+import { useAuth } from "../../context/AuthContext.jsx";
 
 export function LoginForm({ onGoToRegister }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const { login } = useAuth();
 
   const [notification, setNotification] = useState({
     message: "",
@@ -36,10 +38,7 @@ export function LoginForm({ onGoToRegister }) {
     event.preventDefault();
 
     try {
-      const data = await AuthService.login(email, password);
-
-      localStorage.setItem("token", data.token);
-      localStorage.setItem("user", JSON.stringify(data.user))
+      const data = await login(email, password);
 
       console.log(data)
       showNotification(data.message, "success")

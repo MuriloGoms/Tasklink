@@ -1,12 +1,14 @@
 import { ChevronDown, Flame, MapPin, Star, Wallet } from 'lucide-react'
 import profileAvatar from '../../assets/shhh.jpg'
 import { ProfileStats } from './ProfileStats';
+import { useAuth } from "../../context/AuthContext";
 
 export function ProfileCard(){
     const currentXp = 1680;
     const maxXp = 2000;
     const progres = (currentXp / maxXp) * 100;
     const remainingXp = maxXp - currentXp;
+    const { user } = useAuth();
 
     return(
         <section className="rounded-xl border border-slate-800/60 bg-[#07172b] p-5">
@@ -25,7 +27,7 @@ export function ProfileCard(){
                 <div className='flex flex-col p-5'>
                     <div className='flex gap-2 items-center'>
                         <span className='font-semibold text-white'>
-                            Sou Lindo
+                            {user?.name}
                         </span>
 
                         <span className='flex justify-center w-16 h-5 items-center bg-blue-500 text-[12px] text-white rounded-[10px] font-semibold'>
@@ -34,7 +36,7 @@ export function ProfileCard(){
                     </div>
 
                     <span className='flex items-center gap-1 text-sm text-slate-400 cursor-pointer py-1'>
-                        murilogcordeiro08@gmail.com
+                        {user?.email}
                     </span>
                     <span className='flex items-center gap-1 text-slate-400 text-sm py-1'>
                         <MapPin size={15}/>
