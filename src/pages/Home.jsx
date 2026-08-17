@@ -5,6 +5,7 @@ import { ActivitiesInProgress } from "../components/activities/ActivitiesInProgr
 import { ActivitiesCompleted } from "../components/activities/ActivitiesCompleted";
 import { Header } from "../components/layout/Header";
 import { ProfileCard } from "../components/dashboard/ProfileCard";
+import { useAuth } from "../context/AuthContext";
 
 
 const mockActivities = [
@@ -77,6 +78,7 @@ const completedAcitivity = [
 ]
 
 export function Home() {
+  const { user } = useAuth();
   function handleViewAllActivities() {
     console.log("Abrir páginas com todas as atividades");
   }
@@ -89,7 +91,7 @@ export function Home() {
         <main className="px-8 pb-8">
           <section className="py-8">
             <h2 className="text-[27px] font-bold text-white">
-              Bem-vindo de volta, Chefe
+              Bem-vindo de volta, {user?.name}
             </h2>
 
             <p className="mt-1 text-[15px] text-slate-400">

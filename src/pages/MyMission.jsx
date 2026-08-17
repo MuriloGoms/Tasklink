@@ -187,7 +187,7 @@ export function MyMission() {
                         Minhas Missões
                     </h1>
 
-                    <button className="bg-blue-600 px-4 py-3 text-sm font-medium text-white rounded-lg hover:bg-blue-500">
+                    <button className="bg-blue-600 px-5 py-2 text-sm font-medium text-white rounded-lg hover:bg-blue-500">
                         + Criar missão
                     </button>
                 </div>        
@@ -203,7 +203,7 @@ export function MyMission() {
                 <button
                   key={category}
                   onClick={() => setSelectedCategory(category)}
-                  className={`rounded-lg border px-4 py-2 text-sm transition-all duration-200 ${
+                  className={`rounded-lg border px-4 py-2 text-sm transition-all duration-200 active:scale-95 ${
                       selectedCategory === category
                         ? `border-blue-600 bg-blue-600 text-white`
                         : `border-slate-800 bg-transparent text-slate-40 hover:border-slate-700 hover:bg-slate-800/40 hover:text-white`}`}>

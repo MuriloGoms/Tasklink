@@ -16,7 +16,7 @@ export function MissionCard({
   dots = false,
 }) {
   return (
-    <div className="grid grid-cols-[1.8fr_0.8fr_0.9fr_0.9fr] items-center gap-5 rounded-xl border border-slate-800 bg-[#07172b] px-5 py-4 transition-all duration-300 hover:border-slate-700 hover:bg-[#0a1e30]">
+    <div className="grid grid-cols-[1.8fr_0.8fr_0.9fr_0.9fr] items-center gap-5 rounded-xl border border-slate-800 bg-[#07172b] px-5 py-4 transition-all duration-300 hover:border-slate-700 hover:bg-slate-800/20">
       {/* Informações da missão */}
       <div className="flex items-center gap-4">
         <div

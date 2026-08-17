@@ -6,31 +6,37 @@ import { ProtectedRoute } from "./routes/ProtectedRoute.jsx";
 import SearchMission from "./pages/SearchMission.jsx";
 import { MyMission } from "./pages/MyMission.jsx";
 import { Wallet } from "./pages/Wallet.jsx";
+import { AuthProvider } from "./context/AuthContext.jsx";
 
 function App() {
   return (
-    <Routes>
-      <Route path="/" element={<Navigate to="/login" replace/>} />
-      <Route path="/login" element={<Login />} />
+    <AuthProvider>
+      <Routes>
+        <Route path="/" element={<Navigate to="/login" replace />} />
+        <Route path="/login" element={<Login />} />
 
-      <Route element={<DashboardLayout />}>
-        <Route path="/Search_Mission" element={<SearchMission />}/>
-        <Route path="/My_Mission" element={< MyMission />}/>
-        <Route path="/Wallet" element={<Wallet />}/>
-        <Route path="/Historic" />
-        <Route path="/Friends" />
-        <Route path="/Message" />
-        <Route path="/Ranking" />
-        <Route path="/Reward" />
-        <Route path="/Plans" />
+        <Route element={<DashboardLayout />}>
+          <Route path="/Search_Mission" element={<SearchMission />} />
+          <Route path="/My_Mission" element={<MyMission />} />
+          <Route path="/Wallet" element={<Wallet />} />
+          <Route path="/Historic" />
+          <Route path="/Friends" />
+          <Route path="/Message" />
+          <Route path="/Ranking" />
+          <Route path="/Reward" />
+          <Route path="/Plans" />
 
-        <Route path="/home" element={
-          <ProtectedRoute >
-            <Home />
-          </ProtectedRoute>
-        } />
-      </Route>
-    </Routes>
+          <Route
+            path="/home"
+            element={
+              <ProtectedRoute>
+                <Home />
+              </ProtectedRoute>
+            }
+          />
+        </Route>
+      </Routes>
+    </AuthProvider>
   );
 }
 

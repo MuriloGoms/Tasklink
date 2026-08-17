@@ -20,7 +20,7 @@ export function DashboardCard({ title, value, detail, icon: Icon, chart, color =
     const theme = colors[color] || colors.blue;
 
   return (
-    <article className="rounded-xl border border-white/5 bg-[#07162b]/80 p-5 shadow-xl shadow-black/10 backdrop-blur-sm">
+    <article className="rounded-xl border border-slate-800/60 bg-[#07162b]/80 p-5 shadow-xl shadow-black/10 backdrop-blur-sm">
       <div className="flex items-center justify-between">
         <div className="flex gap-4">
           {Icon && (

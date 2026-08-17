@@ -169,9 +169,7 @@ export default function SearchMission() {
 
       <main className="min-h-screen px-8 py-7">
 
-        <div
-          className="grid grid-cols-[minmax(0,2.1fr)_minmax(320px,1fr)] gap-8"
-        >
+        <div className="grid grid-cols-[minmax(0,2.1fr)_minmax(320px,1fr)] gap-8">
 
           <section>
             <div>
@@ -192,7 +190,7 @@ export default function SearchMission() {
                 <button
                   key={category}
                   onClick={() => setSelectedCategory(category)}
-                  className={`rounded-lg border px-4 py-2 text-sm transition-all duration-200 ${
+                  className={`rounded-lg border px-4 py-2 text-sm transition-all duration-300 active:scale-95 ${
                       selectedCategory === category
                         ? `border-blue-600 bg-blue-600 text-white`
                         : `border-slate-800 bg-transparent text-slate-40 hover:border-slate-700 hover:bg-slate-800/40 hover:text-white`}`}>
@@ -211,7 +209,7 @@ export default function SearchMission() {
 
               {filteredMissions.length === 0 && (
                 <div
-                  className="flex min-h-40 items-center justify-center rounded-xl border border-slate-800 bg-[#071827]">
+                  className="flex min-h-40 items-center justify-center rounded-xl border border-slate-800 bg-[#07162b]">
                   <p className="text-slate-400">
                     Nenhuma missão encontrada.
                   </p>
@@ -221,14 +219,14 @@ export default function SearchMission() {
 
             {/* Carregar mais */}
             <button
-              className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-slate-800 bg-[#071827] py-3 text-sm text-slate-300 transition hover:bg-slate-800/50">
+              className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-slate-800 bg-[#07162b] py-3 text-sm text-slate-300 transition hover:bg-slate-800/50">
               Carregar mais missões
 
               <ChevronDown size={17} />
             </button>
           </section>
 
-          <aside className="flex flex-col gap-5 mt-21.75">
+          <section className="flex flex-col gap-5 mt-21.75">
 
             {/* Busca */}
             <div className="relative">
@@ -248,7 +246,7 @@ export default function SearchMission() {
 
             <MissionTips title={"Dicas"} tips={tips}/>
  
-          </aside>
+          </section>
         </div>
       </main>
     </div>
