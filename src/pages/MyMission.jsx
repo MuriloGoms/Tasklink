@@ -1,16 +1,18 @@
 import {Sidebar} from "../components/layout/Sidebar";
 import { Header } from "../components/layout/Header";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import { MissionCard } from "../components/missions/MissionCard";
 import { MissionProgress } from "../components/missions/MissionProgress";
 import { MissionTips } from "../components/missions/MissionTips";
 
 import {Search, ClipboardList, Smartphone, Users, Trophy, ChevronDown, Gift, CalendarDays, ChartLine} from "lucide-react";
+import { CreateMissionModel } from "../components/missions/CreateMissionModel";
 
 export function MyMission() {
     const [selectedCategory, setSelectedCategory] = useState("Todas");
     const [search, setSearch] = useState("");
+    const [createMissionModel, setCreateMissionModel] = useState(false);
 
     const categories = [
     "Todas",
@@ -187,9 +189,26 @@ export function MyMission() {
                         Minhas Missões
                     </h1>
 
-                    <button className="bg-blue-600 px-5 py-2 text-sm font-medium text-white rounded-lg hover:bg-blue-500">
+                    <button className="bg-blue-600 px-5 py-2 text-sm font-medium text-white rounded-lg hover:bg-blue-500" 
+                    onClick={() => setCreateMissionModel(true)}>
                         + Criar missão
                     </button>
+
+                    {createMissionModel && (
+                      <CreateMissionModel onClose={() => setCreateMissionModel(false)} />
+                    )}
+                    {useEffect(() => {
+                      if(createMissionModel){
+                        document.body.style.overflow = "hidden";
+                      }
+                      else {
+                        document.body.style.overflow = "auto";
+                      }
+                      
+                      return () => {
+                        document.body.style.overflow = "auto";
+                      }
+                    }, [createMissionModel])}
                 </div>        
 
               <p className="mt-1 text-[15px] text-slate-400">
