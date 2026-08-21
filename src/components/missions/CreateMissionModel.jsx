@@ -1,13 +1,19 @@
 import { X } from "lucide-react";
 import { useState } from "react";
 import { createTask } from "../../service/taskService";
+import { Toast } from "../ui/Toast";
 
-export function CreateMissionModel({ onClose }) {
+export function CreateMissionModel({ onClose, showNotification}) {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [type, setType] = useState("");
   const [reward, setReward] = useState("");
   const [deadline, setDeadline] = useState("");
+  const [notification, setNotification] = useState({
+    message: "",
+    type: "success",
+    visible: false,
+  });
 
   async function handleSubmit(event) {
   event.preventDefault();
@@ -15,11 +21,12 @@ export function CreateMissionModel({ onClose }) {
   const taskData = { title, description, type, reward, deadline };
 
   try {
-    const response = await createTask(taskData);
-      console.log("Missão criada", response);
-      console.log("Dados enviados: ", taskData);
-      onClose();
-  } catch (error) {
+      await createTask(taskData);
+      showNotification("Missão criada com sucesso!", "success");
+      onClose()
+  } 
+  catch (error) {
+    showNotification("Erro ao criar a missão", "error");
     console.error("Erro ao criar a missão: ", error);
   }
 }
