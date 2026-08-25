@@ -6,3 +6,11 @@ export async function createTask(taskData) {
         body: JSON.stringify(taskData)
     });
 }
+
+export async function acceptTask(taskId){
+    const response = await apiRequest(`mission/accepted_Task/${taskId}/accepted`, {
+        method: "POST",
+    });
+
+    return response;
+}

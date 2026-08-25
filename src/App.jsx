@@ -7,6 +7,13 @@ import SearchMission from "./pages/SearchMission.jsx";
 import { MyMission } from "./pages/MyMission.jsx";
 import { Wallet } from "./pages/Wallet.jsx";
 import { AuthProvider } from "./context/AuthContext.jsx";
+import { Historic } from "./pages/Historic.jsx";
+import { Social } from "./pages/Social.jsx";
+import { Message } from "./pages/Message.jsx";
+import { Ranking } from "./pages/Ranking.jsx";
+import { Subscription } from "./pages/Subscription.jsx";
+import { Reward } from "./pages/Reward.jsx";
+
 
 function App() {
   return (
@@ -19,12 +26,12 @@ function App() {
           <Route path="/Search_Mission" element={<SearchMission />} />
           <Route path="/My_Mission" element={<MyMission />} />
           <Route path="/Wallet" element={<Wallet />} />
-          <Route path="/Historic" />
-          <Route path="/Friends" />
-          <Route path="/Message" />
-          <Route path="/Ranking" />
-          <Route path="/Reward" />
-          <Route path="/Plans" />
+          <Route path="/Historic" element={<Historic />}/>
+          <Route path="/Friends" element={<Social />}/>
+          <Route path="/Message" element={<Message />}/>
+          <Route path="/Ranking" element={<Ranking />}/>
+          <Route path="/Reward" element={<Reward />}/>
+          <Route path="/Plans" element={<Subscription />}/>
 
           <Route
             path="/home"

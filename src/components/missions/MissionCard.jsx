@@ -1,4 +1,5 @@
 import { Clock, EllipsisIcon } from "lucide-react";
+import * as taskService from "../../service/taskService.js"
 
 export function MissionCard({
   icon: Icon,
@@ -15,6 +16,16 @@ export function MissionCard({
   showAcceptButton = true,
   dots = false,
 }) {
+  async function handleAcceptMission(missionId){
+    try{
+      const response = await taskService.acceptTask(missionId);
+      console.log("Missão aceita com sucesso!: ", response );
+    }
+    catch(error){
+      console.error("Erro ao aceitar a missão: ", error);
+    }
+    
+  }
   return (
     <div className="grid grid-cols-[1.8fr_0.8fr_0.9fr_0.9fr] items-center gap-5 rounded-xl border border-slate-800 bg-[#07172b] px-5 py-4 transition-all duration-300 hover:border-slate-700 hover:bg-slate-800/20">
       {/* Informações da missão */}
@@ -82,7 +93,9 @@ export function MissionCard({
           </div>
 
           {dots && (
-            <button className="flex h-8 w-8 items-center justify-center rounded-xl text-slate-400 transition hover:bg-slate-400/10 hover:text-white">
+            <button 
+            onClick={handleAcceptMission(mission.id)}
+            className="flex h-8 w-8 items-center justify-center rounded-xl text-slate-400 transition hover:bg-slate-400/10 hover:text-white">
               <EllipsisIcon size={20} />
             </button>
           )}
