@@ -8,8 +8,16 @@ export async function createTask(taskData) {
 }
 
 export async function acceptTask(taskId){
-    const response = await apiRequest(`mission/accepted_Task/${taskId}/accepted`, {
+    const response = await apiRequest(`/mission/accepted_Task/${taskId}/accepted`, {
         method: "POST",
+    });
+
+    return response;
+}
+
+export async function getAvaliableTasks() {
+    const response = await apiRequest("/mission/getTasks", {
+        method: "GET",
     });
 
     return response;

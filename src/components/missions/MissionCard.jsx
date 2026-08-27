@@ -15,10 +15,11 @@ export function MissionCard({
   deadlineExpired = false,
   showAcceptButton = true,
   dots = false,
+  taskId,
 }) {
-  async function handleAcceptMission(missionId){
+  async function handleAcceptMission(taksId){
     try{
-      const response = await taskService.acceptTask(missionId);
+      const response = await taskService.acceptTask(taksId);
       console.log("Missão aceita com sucesso!: ", response );
     }
     catch(error){
@@ -94,7 +95,7 @@ export function MissionCard({
 
           {dots && (
             <button 
-            onClick={handleAcceptMission(mission.id)}
+            onClick={() => handleAcceptMission(taskId)}
             className="flex h-8 w-8 items-center justify-center rounded-xl text-slate-400 transition hover:bg-slate-400/10 hover:text-white">
               <EllipsisIcon size={20} />
             </button>
