@@ -22,7 +22,7 @@ import { Header } from "../components/layout/Header";
 
 export default function SearchMission() {
   const [selectedCategory, setSelectedCategory] = useState("Todas");
-  const [loading, setLoadingla] = useState(true);
+  const [loading, setLoading] = useState(true);
   const [tasks, setTasks] = useState([]);
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
@@ -30,14 +30,15 @@ export default function SearchMission() {
   useEffect(() => {
     async function loadTasks() {
       try {
-        await TaskService.getAvaliableTasks();
+        const response = await TaskService.getAvaliableTasks();
 
-        setTasks(tasks);
+        console.log(response.rows);
+        setTasks(response.rows);
       } catch (error) {
-        console.error("Erro ao carregar as missões: ", error);
+        console.log("Erro ao carregar as missões: ", error);
         setError("Nao foi possível carregar a missão.");
       } finally {
-        setLoadingla(false);
+        setLoading(false);
       }
     }
     loadTasks();
@@ -45,13 +46,8 @@ export default function SearchMission() {
 
   const categories = [
     "Todas",
-    "Redes Sociais",
-    "Vídeos",
-    "Pesquisas",
-    "Apps",
-    "Indique e Ganhe",
-    "Especiais",
-  ];
+    ...new Set(tasks.map((tasks) => tasks.mission_type)),
+  ]; 
 
   const tips = [
     {
@@ -169,7 +165,6 @@ export default function SearchMission() {
     },
   ]; */
 
-  console.log(tasks);
   // Filtro de pesquisas
   const filteredMissions = tasks.filter((task) => {
     const matchesCategory =
@@ -211,7 +206,7 @@ export default function SearchMission() {
                   className={`rounded-lg border px-4 py-2 text-sm transition-all duration-300 active:scale-95 ${
                     selectedCategory === category
                       ? `border-blue-600 bg-blue-600 text-white`
-                      : `border-slate-800 bg-transparent text-slate-40 hover:border-slate-700 hover:bg-slate-800/40 hover:text-white`
+                      : `border-slate-800 bg-transparent text-slate-400 hover:border-slate-700 hover:bg-slate-800/40 hover:text-white`
                   }`}
                 >
                   {category}

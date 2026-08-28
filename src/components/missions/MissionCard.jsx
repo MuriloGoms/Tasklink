@@ -1,16 +1,15 @@
-import { Clock, EllipsisIcon } from "lucide-react";
+import { Clock, EllipsisIcon, User } from "lucide-react";
 import * as taskService from "../../service/taskService.js"
 
 export function MissionCard({
-  icon: Icon,
   title,
   description,
   type,
-  typeColor = "text-blue-400 bg-blue-500/10",
-  iconColor = "text-blue-500",
-  iconBackground = "bg-blue-500/10",
+  // typeColor = "text-blue-400 bg-blue-500/10",
+  // iconColor = "text-blue-500",
+  // iconBackground = "bg-blue-500/10",
   reward,
-  progress,
+  // progress = 50,
   deadline,
   deadlineExpired = false,
   showAcceptButton = true,
@@ -32,11 +31,8 @@ export function MissionCard({
       {/* Informações da missão */}
       <div className="flex items-center gap-4">
         <div
-          className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-xl
-            ${iconBackground}
-          `}
-        >
-          <Icon size={30} className={iconColor} />
+          className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 `}>
+          <User size={30} className="text-blue-500" />
         </div>
 
         <div className="flex flex-col gap-1">
@@ -46,7 +42,7 @@ export function MissionCard({
 
           <div>
             <span
-              className={`inline-flex rounded-md px-2 py-1 text-xs ${typeColor}`}
+              className={`inline-flex rounded-md px-2 py-1 text-xs text-blue-400 bg-blue-500/10`}
             >
               {type}
             </span>
@@ -56,20 +52,20 @@ export function MissionCard({
 
       {/* Recompensa */}
       <div>
-        <p className="text-lg font-semibold text-white">{reward}</p>
+        <p className="text-lg font-semibold text-white">R$ {reward}</p>
 
         <span className="text-xs text-slate-500">Recompensa</span>
       </div>
 
       {/* Progresso */}
       <div className="flex flex-col gap-2">
-        <span className="text-sm font-medium text-white">{progress}%</span>
+        {/*<span className="text-sm font-medium text-white">{progress}%</span>*/ }
 
         <div className="h-2 w-full overflow-hidden rounded-full bg-slate-800">
           <div
             className="h-full rounded-full bg-blue-500 transition-all duration-500"
             style={{
-              width: `${progress}%`,
+              width: `${50}%`,
             }}
           />
         </div>
@@ -95,7 +91,6 @@ export function MissionCard({
 
           {dots && (
             <button 
-            onClick={() => handleAcceptMission(taskId)}
             className="flex h-8 w-8 items-center justify-center rounded-xl text-slate-400 transition hover:bg-slate-400/10 hover:text-white">
               <EllipsisIcon size={20} />
             </button>
@@ -103,7 +98,9 @@ export function MissionCard({
         </div>
 
         {showAcceptButton && (
-          <button className="rounded-lg bg-blue-600 px-5 py-2 text-sm font-medium text-white transition hover:bg-blue-500 active:scale-95">
+          <button 
+          onClick={() => handleAcceptMission(taskId)}
+          className="rounded-lg bg-blue-600 px-5 py-2 text-sm font-medium text-white transition hover:bg-blue-500 active:scale-95">
             Aceitar Missão
           </button>
         )}
