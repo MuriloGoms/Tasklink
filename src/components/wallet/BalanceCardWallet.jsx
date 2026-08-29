@@ -16,7 +16,8 @@ export function BalanceCardWallet() {
         </div>
 
         <div className="items-center">
-          <button className="flex bg-blue-700 px-7 py-3 rounded-lg min-h-1.5 text-white font-medium items-center hover:bg-blue-600">
+          <button 
+          className="flex bg-blue-700 px-7 py-3 rounded-lg min-h-1.5 text-white font-medium items-center hover:bg-blue-600">
             <img src={logoPix} alt="logo pix" className="h-5 w-5 flex"/>
             <p className="flex px-4 items-center">Sacar via PIX</p>
           </button>

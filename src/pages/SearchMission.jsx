@@ -16,6 +16,7 @@ import { MissionCard } from "../components/missions/MissionCard";
 import { MissionProgress } from "../components/missions/MissionProgress";
 import { MissionTips } from "../components/missions/MissionTips";
 import * as TaskService from "../service/taskService.js";
+import { Toast } from "../components/ui/Toast.jsx";
 
 import { Sidebar } from "../components/layout/Sidebar";
 import { Header } from "../components/layout/Header";
@@ -26,6 +27,11 @@ export default function SearchMission() {
   const [tasks, setTasks] = useState([]);
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
+  const [notification, setNotification] = useState({
+    message: "",
+    type: "success",
+    visible: false,
+  });
 
   useEffect(() => {
     async function loadTasks() {
@@ -36,7 +42,7 @@ export default function SearchMission() {
         setTasks(response.rows);
       } catch (error) {
         console.log("Erro ao carregar as missões: ", error);
-        setError("Nao foi possível carregar a missão.");
+        showNotification("Parece que acabaram as tasks :(", "error");
       } finally {
         setLoading(false);
       }
@@ -46,8 +52,13 @@ export default function SearchMission() {
 
   const categories = [
     "Todas",
-    ...new Set(tasks.map((tasks) => tasks.mission_type)),
-  ]; 
+    "Redes Sociais",
+    "Vídeos",
+    "Pesquisas",
+    "Apps",
+    "Indique e Ganhe",
+    "Especiais",
+  ];
 
   const tips = [
     {
@@ -77,94 +88,6 @@ export default function SearchMission() {
     },
   ];
 
-  //Provisório, futuramente puxar dados da API
-  /*const missions = [
-    {
-      id: 1,
-      icon: Users,
-      title: "Seguir perfil no Instagram",
-      description: "Siga o perfil @startup.br no Instagram",
-      type: "Redes Sociais",
-      reward: "R$ 3,50",
-      progress: 80,
-      deadline: "10/08/2026",
-      iconColor: "text-pink-500",
-      iconBackground: "bg-pink-500/10",
-      typeColor: "text-pink-400 bg-pink-500/10",
-    },
-
-    {
-      id: 2,
-      icon: Users,
-      title: "Assistir vídeo no YouTube",
-      description: "Assista ao vídeo completo e comente",
-      type: "Vídeos",
-      reward: "R$ 2,80",
-      progress: 50,
-      deadline: "11/08/2026",
-      iconColor: "text-red-500",
-      iconBackground: "bg-red-500/10",
-      typeColor: "text-red-400 bg-red-500/10",
-    },
-
-    {
-      id: 3,
-      icon: ClipboardList,
-      title: "Responder pesquisa",
-      description: "Pesquisa sobre comportamento do consumidor",
-      type: "Pesquisas",
-      reward: "R$ 5,00",
-      progress: 20,
-      deadline: "30/07/2026",
-      deadlineExpired: true,
-      iconColor: "text-blue-500",
-      iconBackground: "bg-blue-500/10",
-      typeColor: "text-blue-400 bg-blue-500/10",
-    },
-
-    {
-      id: 4,
-      icon: Smartphone,
-      title: "Baixar e testar aplicativo",
-      description: "Baixe o app, abra e use por 3 minutos",
-      type: "Apps",
-      reward: "R$ 4,20",
-      progress: 35,
-      deadline: "15/08/2026",
-      iconColor: "text-green-500",
-      iconBackground: "bg-green-500/10",
-      typeColor: "text-green-400 bg-green-500/10",
-    },
-
-    {
-      id: 5,
-      icon: Users,
-      title: "Indique um amigo",
-      description: "Convide um amigo para se cadastrar",
-      type: "Indique e Ganhe",
-      reward: "R$ 6,00",
-      progress: 0,
-      deadline: "22/08/2026",
-      iconColor: "text-yellow-400",
-      iconBackground: "bg-yellow-500/10",
-      typeColor: "text-yellow-400 bg-yellow-500/10",
-    },
-
-    {
-      id: 6,
-      icon: Trophy,
-      title: "Missão bônus especial",
-      description: "Complete 5 missões esta semana",
-      type: "Especiais",
-      reward: "R$ 10,00",
-      progress: 60,
-      deadline: "17/08/2026",
-      iconColor: "text-purple-500",
-      iconBackground: "bg-purple-500/10",
-      typeColor: "text-purple-400 bg-purple-500/10",
-    },
-  ]; */
-
   // Filtro de pesquisas
   const filteredMissions = tasks.filter((task) => {
     const matchesCategory =
@@ -177,8 +100,43 @@ export default function SearchMission() {
     return matchesCategory && matchesSearch;
   });
 
+  function removeTaskFromArray(taskId){
+    setTasks((previousTask) => 
+      previousTask.filter(
+        (task) => task.mission_id !== taskId
+      )
+    );
+  }
+
+  function showNotification(message, type = "success") {
+    setNotification({
+      message,
+      type,
+      visible: true,
+    });
+
+    setTimeout(() => {
+      setNotification((previous) => ({
+        ...previous,
+        visible: false,
+      }));
+    }, 3000);
+  }
+
   return (
     <div className="min-h-screen bg-linear-to-br from-[#06152d] via-[#020b1d] to-[#010612] text-white">
+      <Toast
+        className=""
+        message={notification.message}
+        type={notification.type}
+        visible={notification.visible}
+        onClose={() =>
+          setNotification((previous) => ({
+            ...previous,
+            visible: false,
+          }))
+        }
+      />
       <Header />
 
       <Sidebar />
@@ -217,15 +175,16 @@ export default function SearchMission() {
             {/* Missões */}
             <div className="mt-5 flex flex-col gap-3">
               {tasks.map((task) => (
-                <MissionCard 
-                key={task.mission_id}
-                taskId={task.mission_id}
-                title={task.mission_title}
-                description={task.mission_description}
-                reward={task.mission_reward}
-                type={task.mission_type}
-                deadline={task.mission_deadline}
-                 />
+                <MissionCard
+                  key={task.mission_id}
+                  taskId={task.mission_id}
+                  title={task.mission_title}
+                  description={task.mission_description}
+                  reward={task.mission_reward}
+                  type={task.mission_type}
+                  deadline={task.mission_deadline}
+                  onAcceptedMission={removeTaskFromArray}
+                />
               ))}
 
               {filteredMissions.length === 0 && (

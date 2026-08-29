@@ -19,9 +19,7 @@ export async function getAvaliableTasks() {
     const response = await apiRequest("/mission/getTasks", {
         method: "GET",
     });
-    if(!response){
-        return console.error("Não foi possível enviar a requisição.");
-    }
+    
 
     console.log(response.rows);
 
