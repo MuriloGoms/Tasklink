@@ -40,6 +40,7 @@ export default function SearchMission() {
 
         console.log(response.rows);
         setTasks(response.rows);
+        
       } catch (error) {
         console.log("Erro ao carregar as missões: ", error);
         showNotification("Parece que acabaram as tasks :(", "error");
@@ -184,6 +185,7 @@ export default function SearchMission() {
                   type={task.mission_type}
                   deadline={task.mission_deadline}
                   onAcceptedMission={removeTaskFromArray}
+                  showNotification={showNotification}
                 />
               ))}
 

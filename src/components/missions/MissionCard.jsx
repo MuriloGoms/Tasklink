@@ -17,6 +17,7 @@ export function MissionCard({
   dots = false,
   taskId,
   onAcceptedMission,
+  showNotification,
 }) {
   async function handleAcceptMission(taskId){
     console.log("ID da missão que será aceita:", taskId)
@@ -25,6 +26,7 @@ export function MissionCard({
 
       onAcceptedMission(taskId);
       console.log("Missão aceita com sucesso!: ", response );
+      showNotification("Missão aceita com sucesso!", "success");
     }
     catch(error){
       console.error("Erro ao aceitar a missão: ", error);
