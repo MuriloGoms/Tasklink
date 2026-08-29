@@ -1,7 +1,7 @@
 import { CheckCircle, XCircle, Info, X } from "lucide-react";
+import { useState } from "react";
 
-export function Toast({message, type = "success", visible, onClose,}) 
-{
+export function Toast({ message, type = "success", visible, onClose }) {
   const styles = {
     success: {
       icon: CheckCircle,
@@ -27,16 +27,14 @@ export function Toast({message, type = "success", visible, onClose,})
       className={`fixed right-6 top-6 z-50 flex min-w-80 items-center gap-3 rounded-xl border p-4 shadow-xl backdrop-blur-md transition-all duration-300 ease-out
         ${currentStyle.className}
         ${
-          visible 
-          ? "translate-x-0 opacity-100" 
-          : "translate-x-10 opacity-0 pointer-events-none"
+          visible
+            ? "translate-x-0 opacity-100"
+            : "translate-x-10 opacity-0 pointer-events-none"
         }`}
     >
       <Icon className="size-5 shrink-0" />
 
-      <p className="flex-1 text-sm font-medium">
-        {message}
-      </p>
+      <p className="flex-1 text-sm font-medium">{message}</p>
 
       <button
         type="button"
@@ -47,4 +45,25 @@ export function Toast({message, type = "success", visible, onClose,})
       </button>
     </div>
   );
+}
+
+export function showNotification(message, type = "success") {
+  const [notification, setNotification] = useState({
+    message: "",
+    type: "success",
+    visible: false,
+  });
+
+  setNotification({
+    message,
+    type,
+    visible: true,
+  });
+
+  setTimeout(() => {
+    setNotification((previous) => ({
+      ...previous,
+      visible: false,
+    }));
+  }, 3000);
 }
