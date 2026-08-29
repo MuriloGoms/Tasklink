@@ -1,16 +1,46 @@
-import { Clock, EllipsisIcon, User } from "lucide-react";
+import { Clock, EllipsisIcon, User, Smartphone, ClipboardList, Trophy } from "lucide-react";
 import * as taskService from "../../service/taskService.js"
 import { showNotification } from "../ui/Toast.jsx";
+
+const missionTypes = {
+  apps: {
+    icon: Smartphone,
+    iconColor: "text-green-500",
+    iconBackground: "bg-green-500/10",
+    typeColor: "text-green-400",
+    typeBackground: "bg-green-500/10",
+  },
+
+  pesquisa: {
+    icon: ClipboardList,
+    iconColor: "text-purple-500",
+    iconBackground: "bg-purple-500/10",
+    typeColor: "text-purple-400",
+    typeBackground: "bg-purple-500/10",
+  },
+
+  redes_sociais: {
+    icon: User,
+    iconColor: "text-blue-500",
+    iconBackground: "bg-blue-500/10",
+    typeColor: "text-blue-400",
+    typeBackground: "bg-blue-500/10",
+  },
+
+  especiais: {
+    icon: Trophy,
+    iconColor: "text-yellow-500",
+    iconBackground: "bg-yellow-500/10",
+    typeColor: "text-yellow-400",
+    typeBackground: "bg-yellow-500/10",
+  },
+};
 
 export function MissionCard({
   title,
   description,
   type,
-  // typeColor = "text-blue-400 bg-blue-500/10",
-  // iconColor = "text-blue-500",
-  // iconBackground = "bg-blue-500/10",
   reward,
-  // progress = 50,
   deadline,
   deadlineExpired = false,
   showAcceptButton = true,
@@ -19,6 +49,9 @@ export function MissionCard({
   onAcceptedMission,
   showNotification,
 }) {
+  const config = missionTypes[type] || missionTypes["apps"];
+  const Icon = config.icon;
+
   async function handleAcceptMission(taskId){
     console.log("ID da missão que será aceita:", taskId)
     try{
@@ -31,15 +64,14 @@ export function MissionCard({
     catch(error){
       console.error("Erro ao aceitar a missão: ", error);
     }
-    
   }
   return (
     <div className="grid grid-cols-[1.8fr_0.8fr_0.9fr_0.9fr] items-center gap-5 rounded-xl border border-slate-800 bg-[#07172b] px-5 py-4 transition-all duration-300 hover:border-slate-700 hover:bg-slate-800/20">
       {/* Informações da missão */}
       <div className="flex items-center gap-4">
         <div
-          className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 `}>
-          <User size={30} className="text-blue-500" />
+          className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-xl ${config.iconBackground} `}>
+          <Icon size={30} className={config.iconColor} />
         </div>
 
         <div className="flex flex-col gap-1">
@@ -49,7 +81,7 @@ export function MissionCard({
 
           <div>
             <span
-              className={`inline-flex rounded-md px-2 py-1 text-xs text-blue-400 bg-blue-500/10`}
+              className={`inline-flex rounded-md px-2 py-1 text-xs ${config.typeColor} ${config.typeBackground}`}
             >
               {type}
             </span>
