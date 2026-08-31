@@ -38,11 +38,10 @@ export default function SearchMission() {
       try {
         const response = await TaskService.getAvaliableTasks();
 
-        console.log(response.rows);
         setTasks(response.rows);
         
       } catch (error) {
-        console.log("Erro ao carregar as missões: ", error);
+        console.log("Erro ao carregar as Tasks: ", error);
         showNotification("Parece que acabaram as tasks :(", "error");
       } finally {
         setLoading(false);

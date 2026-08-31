@@ -20,8 +20,5 @@ export async function getAvaliableTasks() {
         method: "GET",
     });
     
-
-    console.log(response.rows);
-
     return response;
 }
