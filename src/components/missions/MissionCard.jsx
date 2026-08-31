@@ -1,6 +1,5 @@
 import { Clock, EllipsisIcon, User, Smartphone, ClipboardList, Trophy } from "lucide-react";
 import * as taskService from "../../service/taskService.js"
-import { showNotification } from "../ui/Toast.jsx";
 
 const missionTypes = {
   apps: {
@@ -53,7 +52,6 @@ export function MissionCard({
   const Icon = config.icon;
 
   async function handleAcceptMission(taskId){
-    console.log("ID da missão que será aceita:", taskId)
     try{
       const response = await taskService.acceptTask(taskId);
 
