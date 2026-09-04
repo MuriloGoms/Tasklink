@@ -22,3 +22,12 @@ export async function getAvaliableTasks() {
     
     return response;
 }
+
+export async function getMyTasks(){
+    const response = await apiRequest("/mission/getMyTasks", {
+        method: "GET",
+    });
+
+    console.log(response);
+    return response;
+}

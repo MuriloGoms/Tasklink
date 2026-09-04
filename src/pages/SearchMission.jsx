@@ -174,7 +174,7 @@ export default function SearchMission() {
 
             {/* Missões */}
             <div className="mt-5 flex flex-col gap-3">
-              {tasks.map((task) => (
+              {filteredMissions.map((task) => (
                 <MissionCard
                   key={task.mission_id}
                   taskId={task.mission_id}

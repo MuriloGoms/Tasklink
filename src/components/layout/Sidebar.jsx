@@ -4,8 +4,8 @@ import { NavLink } from "react-router";
 
 const menuItems = [
     {label: "Início", icon: Home, path: "/Home"},
-    {label: "Explorar Missões", icon: Search, path: "/Search_Mission"},
-    {label: "Minhas Missões", icon: ClipboardList, path: "/My_Mission"},
+    {label: "Explorar Missões", icon: Search, path: "/search-mission"},
+    {label: "Minhas Missões", icon: ClipboardList, path: "/my-mission"},
     {label: "Carteira", icon: Wallet, path: "/Wallet"},
     {label: "Histórico", icon: History, path: "/Historic"},
     {label: "Amigos", icon: User, path: "/Friends"},
