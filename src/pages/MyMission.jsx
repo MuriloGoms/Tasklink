@@ -6,6 +6,7 @@ import { MissionCard } from "../components/missions/MissionCard";
 import { MissionProgress } from "../components/missions/MissionProgress";
 import { MissionTips } from "../components/missions/MissionTips";
 import { CreateMissionModel } from "../components/missions/CreateMissionModel";
+import * as TaskService from "../service/taskService.js";
 import { Toast } from "../components/ui/Toast";
 
 import {
@@ -24,12 +25,34 @@ import {
 export function MyMission() {
   const [selectedCategory, setSelectedCategory] = useState("Todas");
   const [search, setSearch] = useState("");
+
+  const [loading, setLoading] = useState(true);
+  const [tasks, setTasks] = useState([]);
+  const [error, setError] = useState("");
+
   const [createMissionModel, setCreateMissionModel] = useState(false);
   const [notification, setNotification] = useState({
     message: "",
     type: "success",
     visible: false,
   });
+
+  useEffect(() => {
+    async function loadTasks() {
+      try {
+        const response = await TaskService.getMyTasks();
+
+        setTasks(response.rows);
+        
+      } catch (error) {
+        console.log("Erro ao carregar as Tasks: ", error);
+        showNotification("Você ainda não aceitou nenhuma missão", "error");
+      } finally {
+        setLoading(false);
+      }
+    }
+    loadTasks();
+  }, []);
 
   const categories = [
     "Todas",
@@ -75,7 +98,7 @@ export function MyMission() {
   ];
 
   //Provisório, futuramente puxar dados da API
-  const missions = [
+  /*const missions = [
     // Adicionar "status" pro filtro no MyMission page
     {
       id: 1,
@@ -167,7 +190,7 @@ export function MyMission() {
       iconBackground: "bg-purple-500/10",
       typeColor: "text-purple-400 bg-purple-500/10",
     },
-  ];
+  ];*/
 
   function showNotification(message, type = "success") {
     setNotification({
@@ -185,11 +208,11 @@ export function MyMission() {
   }
 
   // Filtro de pesquisas
-  const filteredMissions = missions.filter((mission) => {
+  const filteredMissions = tasks.filter((task) => {
     const matchesCategory =
-      selectedCategory === "Todas" || mission.status === selectedCategory;
+      selectedCategory === "Todas" || task.mission_status === selectedCategory;
 
-    const matchesSearch = mission.title
+    const matchesSearch = task.mission_title
       .toLowerCase()
       .includes(search.toLowerCase());
 
@@ -275,10 +298,15 @@ export function MyMission() {
 
             {/* Missões */}
             <div className="mt-5 flex flex-col gap-3">
-              {filteredMissions.map((mission) => (
+              {filteredMissions.map((task) => (
                 <MissionCard
-                  key={mission.id}
-                  {...mission}
+                  key={task.mission_id}
+                  taskId={task.mission_id}
+                  title={task.mission_title}
+                  description={task.mission_description}
+                  reward={task.mission_reward}
+                  type={task.mission_type}
+                  deadline={task.mission_deadline}
                   showAcceptButton={false}
                   dots={true}
                 />

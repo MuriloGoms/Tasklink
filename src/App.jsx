@@ -23,8 +23,8 @@ function App() {
         <Route path="/login" element={<Login />} />
 
         <Route element={<DashboardLayout />}>
-          <Route path="/Search_Mission" element={<SearchMission />} />
-          <Route path="/My_Mission" element={<MyMission />} />
+          <Route path="/search-mission" element={<SearchMission />} />
+          <Route path="/my-mission" element={<MyMission />} />
           <Route path="/Wallet" element={<Wallet />} />
           <Route path="/Historic" element={<Historic />}/>
           <Route path="/Friends" element={<Social />}/>
