@@ -17,7 +17,7 @@ export function AuthProvider({ children }){
     // Evita de reenviar o usuario pra tela de login caso ele atualize a pagina ( Aguarda a autenticação )
     async function loadUser(){
         try{
-            const data = await apiRequest("/users/me");
+            const data = await apiRequest("/auth/me");
 
             setUserData(data.userData);
         }
