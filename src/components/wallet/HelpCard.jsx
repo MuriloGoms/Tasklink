@@ -1,43 +1,59 @@
 import { CircleHelp, ShieldCheck, Clock3, ArrowRight  } from "lucide-react";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 
 export function HelpCard() {
-  const questions = [
-    "Como funciona o saque?",
-    "Qual o prazo para receber?",
-    "Quais são os limites?",
-    "Problemas com meu saque",
+  const items = [
+    {
+      value: "plans",
+      trigger: "What subscription plans do you offer?",
+      content:
+        "We offer three subscription tiers: Starter ($9/month), Professional ($29/month), and Enterprise ($99/month). Each plan includes increasing storage limits, API access, priority support, and team collaboration features.",
+    },
+    {
+      value: "billing",
+      trigger: "How does billing work?",
+      content:
+        "Billing occurs automatically at the start of each billing cycle. We accept all major credit cards, PayPal, and ACH transfers for enterprise customers. You'll receive an invoice via email after each payment.",
+    },
+    {
+      value: "cancel",
+      trigger: "How do I cancel my subscription?",
+      content:
+        "You can cancel your subscription anytime from your account settings. There are no cancellation fees or penalties. Your access will continue until the end of your current billing period.",
+    },
   ];
 
   return (
-    <div className="rounded-xl border border-slate-800 bg-[#07162b]">
-      <div className="border-b border-slate-800 px-4 py-3">
-        <h2 className="text-sm font-semibold text-white">
-          Dúvidas sobre saques?
-        </h2>
-      </div>
-
-      <div>
-        {questions.map((question, index) => (
-          <button
-            key={index}
-            className="flex w-full items-center gap-3 border-b border-slate-800/80 px-4 py-3 text-left last:border-b-0 transition hover:bg-slate-800/30 hover:text-white"
-          >
-            {index === 0 ? (
-              <CircleHelp size={14} className="text-slate-400" />
-            ) : index === 3 ? (
-              <ShieldCheck size={14} className="text-slate-400" />
-            ) : (
-              <Clock3 size={14} className="text-slate-400" />
-            )}
-
-            <span className="flex-1 font-semibold text-sm text-slate-300 hover:cursor-pointer">
-              {question}
-            </span>
-
-            <ArrowRight size={14} className="text-slate-500 " />
-          </button>
-        ))}
-      </div>
-    </div>
+      <Card className="w-full bg-[#07162b]">
+          <CardHeader>
+            <CardTitle className="text-slate-200">Dúvidas frequentes</CardTitle>
+            <CardDescription className="text-slate-400">
+              Dúvidas comuns sobre tasks, saques e planos.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Accordion defaultValue={["plans"]}>
+              {items.map((item) => (
+                <AccordionItem key={item.value} value={item.value}>
+                  <AccordionTrigger className="text-slate-300 ">{item.trigger}</AccordionTrigger>
+                  <AccordionContent className="text-slate-500">{item.content}</AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </CardContent>
+        </Card>
   );
 }
