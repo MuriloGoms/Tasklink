@@ -3,8 +3,9 @@ import YoutubeIcon from "../../assets/youtube_fundo_transparente.png";
 import InstagramIcon from "../../assets/instagram_fundo_transparente.png";
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import { Toast } from "./Toast";
+import { Toast } from "./MyToast";
 import * as UserService from "../../service/userService.js"
+import { toast } from "@/components/ui/toast";
 
 export function RegisterForm({ onGoToLogin }) {
   const [name, setName] = useState("");
@@ -13,13 +14,13 @@ export function RegisterForm({ onGoToLogin }) {
   const [confirmPassword, setConfirmPassword] = useState("");
   const navigate = useNavigate();
 
-  const [notification, setNotification] = useState({
+  /*const [notification, setNotification] = useState({
     message: "",
     type: "success",
     visible: false,
-  });
+  });*/
 
-  function showNotification(message, type = "success"){
+  /*function showNotification(message, type = "success"){
     setNotification({
       message,
       type,
@@ -32,44 +33,48 @@ export function RegisterForm({ onGoToLogin }) {
         visible: false,
       }));
     }, 3000);
-  }
+  }*/
 
   async function handleRegister(event){
     event.preventDefault();
-    try{
-      if(password !== confirmPassword){
-        showNotification("As senhas não são iguais", "error");
+
+    if(password !== confirmPassword){
+        toast.add({
+          description: "As senhas não são iguais.",
+          type: "warning"
+        })
         return;
       }
 
-      const data = await UserService.register(name, email, password, confirmPassword);
+    const registerPromise = UserService.register(name, email, password, confirmPassword);
+
+    toast.promise(registerPromise, {
+      loading: "Efetuando cadastro...",
+      success: (data) => data.message,
+      error: (error) => {
+        if(error instanceof TypeError){
+          return "Não foi possível se comunicar com o servidor."
+        }
+        return error.message;
+      }
+    })
+
+    try{
+      const data = await registerPromise;
 
       console.log(data)
-      showNotification(data.message, "success")
 
       setTimeout(() => {
         onGoToLogin();
       }, 1000);
     }
     catch (error){
-      console.log(error)
-      showNotification("Esse email já está cadastrado.", "error");
+      console.log(error) 
     }
   }
 
   return (
     <div className="w-full max-w-107.5 rounded-xl border border-white/10 bg-white/2.5 p-8">
-      <Toast 
-      message={notification.message}
-      type={notification.type}
-      visible={notification.visible}
-      onClose={() => 
-        setNotification((previous) => ({
-          ...previous,
-          visible: false,
-        }))
-      }
-      />
       <h2 className="text-3xl text-center font-bold text-white">
         Crie sua conta Gratuita
       </h2>

@@ -16,10 +16,11 @@ import { MissionCard } from "../components/missions/MissionCard";
 import { MissionProgress } from "../components/missions/MissionProgress";
 import { MissionTips } from "../components/missions/MissionTips";
 import * as TaskService from "../service/taskService.js";
-import { Toast } from "../components/ui/Toast.jsx";
+import { Toast } from "../components/ui/MyToast.jsx";
 
 import { Sidebar } from "../components/layout/Sidebar";
 import { Header } from "../components/layout/Header";
+import { toast } from "@/components/ui/toast";
 
 export default function SearchMission() {
   const [selectedCategory, setSelectedCategory] = useState("Todas");
@@ -27,11 +28,11 @@ export default function SearchMission() {
   const [tasks, setTasks] = useState([]);
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
-  const [notification, setNotification] = useState({
+  /*const [notification, setNotification] = useState({
     message: "",
     type: "success",
     visible: false,
-  });
+  });*/
 
   useEffect(() => {
     async function loadTasks() {
@@ -42,7 +43,6 @@ export default function SearchMission() {
         
       } catch (error) {
         console.log("Erro ao carregar as Tasks: ", error);
-        showNotification("Parece que acabaram as tasks :(", "error");
       } finally {
         setLoading(false);
       }
@@ -107,36 +107,16 @@ export default function SearchMission() {
       )
     );
   }
-
-  function showNotification(message, type = "success") {
-    setNotification({
-      message,
-      type,
-      visible: true,
+  function showNotification() {
+    toast.add({
+      description: "Missão aceita com sucesso",
+      type: "success"
     });
-
-    setTimeout(() => {
-      setNotification((previous) => ({
-        ...previous,
-        visible: false,
-      }));
-    }, 3000);
   }
 
   return (
     <div className="min-h-screen bg-linear-to-br from-[#06152d] via-[#020b1d] to-[#010612] text-white">
-      <Toast
-        className=""
-        message={notification.message}
-        type={notification.type}
-        visible={notification.visible}
-        onClose={() =>
-          setNotification((previous) => ({
-            ...previous,
-            visible: false,
-          }))
-        }
-      />
+      
       <Header />
 
       <Sidebar />

@@ -1,7 +1,7 @@
 import { X } from "lucide-react";
 import { useState } from "react";
 import { createTask } from "../../service/taskService";
-import { Toast } from "../ui/Toast";
+import { Toast } from "../ui/MyToast";
 
 export function CreateMissionModel({ onClose, showNotification}) {
   const [title, setTitle] = useState("");
