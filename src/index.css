@@ -128,3 +128,7 @@
     @apply font-sans;
     }
 }
+
+@theme {
+  --color-primary-bg: #17171A
+}

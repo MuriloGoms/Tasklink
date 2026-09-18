@@ -3,24 +3,25 @@ import YoutubeIcon from "../../assets/youtube_fundo_transparente.png";
 import InstagramIcon from "../../assets/instagram_fundo_transparente.png";
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import { Toast } from "./Toast";
+import { Toast } from "./MyToast";
 import * as AuthService from "../../service/authService.js";
 import { useAuth } from "../../context/AuthContext.jsx";
+import { toast } from "@/components/ui/toast";
 
 export function LoginForm({ onGoToRegister }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const { login } = useAuth();
 
-  const [notification, setNotification] = useState({
+  /*const [notification, setNotification] = useState({
     message: "",
     type: "success",
     visible: false,
-  });
+  });*/
 
   const navigate = useNavigate();
 
-  function showNotification(message, type = "success"){
+  /*function showNotification(message, type = "success"){
     setNotification({
       message,
       type,
@@ -33,45 +34,37 @@ export function LoginForm({ onGoToRegister }) {
         visible: false,
       }));
     }, 3000);
-  }
+  }*/
   async function handleLogin(event) {
     event.preventDefault();
 
+    const loginPromise = login(email, password);
+
+    toast.promise(loginPromise, {
+      loading: "Autenticando...",
+      success: (data) => data.message,
+      error: (error) => {
+        if (error instanceof TypeError) {
+          return "Não foi possível se comunicar com o servidor!";
+        }
+
+        return error.message;
+      },
+    });
     try {
       const data = await login(email, password);
 
-      console.log(data)
-      showNotification(data.message, "success")
+      console.log(data);
 
       setTimeout(() => {
         navigate("/home");
       }, 1500);
-      
-    }
-    catch (error) {
+    } catch (error) {
       console.log(error);
-
-      if(error instanceof TypeError){
-        showNotification("Não foi possível se comunicar com o servidor.", "error");
-        return;
-      }
-
-      showNotification(error.message, "error");
     }
   }
   return (
     <div className="w-full max-w-107.5 rounded-xl border border-white/10 bg-white/2.5 p-8">
-      <Toast 
-      message={notification.message}
-      type={notification.type}
-      visible={notification.visible}
-      onClose={() => 
-        setNotification((previous) => ({
-          ...previous,
-          visible: false,
-        }))
-      }
-      />
       <h2 className="text-3xl text-center font-bold text-white">
         Entrar na sua conta
       </h2>

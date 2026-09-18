@@ -7,7 +7,8 @@ import { MissionProgress } from "../components/missions/MissionProgress";
 import { MissionTips } from "../components/missions/MissionTips";
 import { CreateMissionModel } from "../components/missions/CreateMissionModel";
 import * as TaskService from "../service/taskService.js";
-import { Toast } from "../components/ui/Toast";
+import { Toast } from "../components/ui/MyToast";
+import { toast } from "@/components/ui/toast";
 
 import {
   Search,
@@ -46,7 +47,7 @@ export function MyMission() {
         
       } catch (error) {
         console.log("Erro ao carregar as Tasks: ", error);
-        showNotification("Você ainda não aceitou nenhuma missão", "error");
+        
       } finally {
         setLoading(false);
       }
@@ -97,114 +98,12 @@ export function MyMission() {
     },
   ];
 
-  //Provisório, futuramente puxar dados da API
-  /*const missions = [
-    // Adicionar "status" pro filtro no MyMission page
-    {
-      id: 1,
-      icon: Users,
-      title: "Seguir perfil no Instagram",
-      description: "Siga o perfil @startup.br no Instagram",
-      type: "Redes Sociais", // Trocar o type pra funcionar o filtro
-      status: "Concluídas",
-      reward: "R$ 3,50",
-      progress: 80,
-      deadline: "10/08/2026",
-      iconColor: "text-pink-500",
-      iconBackground: "bg-pink-500/10",
-      typeColor: "text-pink-400 bg-pink-500/10",
-    },
 
-    {
-      id: 2,
-      icon: Users,
-      title: "Assistir vídeo no YouTube",
-      description: "Assista ao vídeo completo e comente",
-      type: "Vídeos",
-      status: "Em andamento",
-      reward: "R$ 2,80",
-      progress: 50,
-      deadline: "11/08/2026",
-      iconColor: "text-red-500",
-      iconBackground: "bg-red-500/10",
-      typeColor: "text-red-400 bg-red-500/10",
-    },
-
-    {
-      id: 3,
-      icon: ClipboardList,
-      title: "Responder pesquisa",
-      description: "Pesquisa sobre comportamento do consumidor",
-      type: "Pesquisas",
-      status: "Em andamento",
-      reward: "R$ 5,00",
-      progress: 20,
-      deadline: "30/07/2026",
-      deadlineExpired: true,
-      iconColor: "text-blue-500",
-      iconBackground: "bg-blue-500/10",
-      typeColor: "text-blue-400 bg-blue-500/10",
-    },
-
-    {
-      id: 4,
-      icon: Smartphone,
-      title: "Baixar e testar aplicativo",
-      description: "Baixe o app, abra e use por 3 minutos",
-      type: "Apps",
-      status: "Concluídas",
-      reward: "R$ 4,20",
-      progress: 35,
-      deadline: "15/08/2026",
-      iconColor: "text-green-500",
-      iconBackground: "bg-green-500/10",
-      typeColor: "text-green-400 bg-green-500/10",
-    },
-
-    {
-      id: 5,
-      icon: Users,
-      title: "Indique um amigo",
-      description: "Convide um amigo para se cadastrar",
-      type: "Indique e Ganhe",
-      reward: "R$ 6,00",
-      status: "Em análise",
-      progress: 0,
-      deadline: "22/08/2026",
-      iconColor: "text-yellow-400",
-      iconBackground: "bg-yellow-500/10",
-      typeColor: "text-yellow-400 bg-yellow-500/10",
-    },
-
-    {
-      id: 6,
-      icon: Trophy,
-      title: "Missão bônus especial",
-      description: "Complete 5 missões esta semana",
-      type: "Especiais",
-      status: "Em análise",
-      reward: "R$ 10,00",
-      progress: 60,
-      deadline: "17/08/2026",
-      iconColor: "text-purple-500",
-      iconBackground: "bg-purple-500/10",
-      typeColor: "text-purple-400 bg-purple-500/10",
-    },
-  ];*/
-
-  function showNotification(message, type = "success") {
-    setNotification({
-      message,
-      type,
-      visible: true,
+  function showNotification() {
+    toast.add({
+      description: "Missão criada com sucesso.",
+      type: "success"
     });
-
-    setTimeout(() => {
-      setNotification((previous) => ({
-        ...previous,
-        visible: false,
-      }));
-    }, 3000);
   }
 
   // Filtro de pesquisas
@@ -226,20 +125,6 @@ export function MyMission() {
       <Sidebar />
 
       <main className="min-h-screen px-8 py-7">
-        <div className="z-9999">
-            <Toast
-            className=""
-            message={notification.message}
-            type={notification.type}
-            visible={notification.visible}
-            onClose={() =>
-              setNotification((previous) => ({
-                ...previous,
-                visible: false,
-              }))
-            }
-          />
-          </div>
         <div className="grid grid-cols-[minmax(0,2.1fr)_minmax(320px,1fr)] gap-8">
           <section>
             <div>

@@ -12,6 +12,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { toast } from "@/components/ui/toast";
 
 export default function ComingSoonScreen() {
   const items = [
@@ -35,7 +36,7 @@ export default function ComingSoonScreen() {
     },
   ];
   return (
-    <div className="flex min-h-screen items-center justify-center px-4 bg-linear-to-br from-[#06152d] via-[#020b1d] to-[#010612]">
+    <div className="flex min-h-screen items-center justify-center px-4 bg-primary-bg">
       <div className="flex max-w-md flex-col items-center text-center">
         <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-blue-100">
           <Construction className="h-8 w-8 text-blue-600" />
@@ -67,6 +68,17 @@ export default function ComingSoonScreen() {
             </Accordion>
           </CardContent>
         </Card>
+
+        <button
+          onClick={() => {
+            toast.add({
+              title: "Registro feito com sucesso",
+              description: "Este é um Toast do Tasklink.",
+              type: "info"
+            });
+          }}>
+            mostrar toast
+          </button>
       </div>
     </div>
   );
