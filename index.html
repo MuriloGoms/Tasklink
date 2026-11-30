@@ -5,6 +5,14 @@
     <link rel="icon" type="image/svg+xml" href="/src/assets/Logo_Purple_and_Black_Bg.jpeg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>tasklink</title>
+    <script>
+      // Aplica o tema salvo antes do React carregar (evita flash de tema errado)
+      try {
+        var t = localStorage.getItem("tasklink-theme") || "dark";
+        document.documentElement.classList.toggle("dark", t === "dark");
+        document.documentElement.style.colorScheme = t;
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

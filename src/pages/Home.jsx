@@ -1,158 +1,129 @@
-import { Clipboard, ClipboardCheck, Gem, Trophy } from "lucide-react";
-import { DashboardCard } from "../components/dashboard/DashboardCard";
-import { PerformanceCard } from "../components/dashboard/PerformanceCard";
-import { ActivitiesInProgress } from "../components/activities/ActivitiesInProgress";
-import { ActivitiesCompleted } from "../components/activities/ActivitiesCompleted";
-import { Header } from "../components/layout/Header";
-import { ProfileCard } from "../components/dashboard/ProfileCard";
+import { useNavigate } from "react-router";
 import { useAuth } from "../context/AuthContext";
+import { UserMenu } from "../components/dashboard/UserMenu";
+import { FeaturedMission } from "../components/home/FeaturedMission";
+import { InProgressMissions } from "../components/home/InProgressMissions";
+import { WeekStreak } from "../components/home/WeekStreak";
+import { BalanceCardHome } from "../components/home/BalanceCardHome";
+import { LevelCard } from "../components/home/LevelCard";
+import { RecentCompleted } from "../components/home/RecentCompleted";
 
+// Datas relativas a hoje, para o mock não ficar sempre "atrasado"
+function daysFromNow(days) {
+  const date = new Date();
 
+  date.setDate(date.getDate() + days);
+
+  return date.toLocaleDateString("sv-SE"); // AAAA-MM-DD
+}
+
+// TODO: trocar pelos dados da API
 const mockActivities = [
   {
     id: 1,
     title: "Seguir perfil no Instagram",
-    description: "Siga o perfil @murilin.chefe no Instagram",
-    type: "instagram",
+    description:
+      "Siga o perfil indicado, curta as 3 últimas publicações e envie o comprovante.",
     rewardInCents: 350,
     progress: 80,
-    deadline: "2026-08-10",
+    deadline: daysFromNow(3),
   },
   {
     id: 2,
     title: "Assistir vídeo no YouTube",
-    description: "Assista ao vídeo completo e comente",
-    type: "youtube",
+    description: "Assista ao vídeo completo e comente.",
     rewardInCents: 280,
     progress: 50,
-    deadline: "2026-08-11",
+    deadline: daysFromNow(4),
   },
   {
     id: 3,
     title: "Responder pesquisa",
-    description: "Pesquisa sobre comportamento do consumidor",
-    type: "survey",
+    description: "Pesquisa sobre comportamento do consumidor.",
     rewardInCents: 500,
     progress: 20,
-    deadline: "2026-07-30",
-  },
-];
-
-const completedAcitivity = [
-  {
-    id: 1,
-    title: "Curtir vídeo no Tiktok",
-    description: "Curta o vídeo e deixe um comentário",
-    type: "tiktok",
-    rewardInCents: 250,
-    state: "Concluido",
-    endDate: "2026-05-10",
-  },
-  {
-    id: 2,
-    title: "Compartilhar post no X (Twitter)",
-    description: "Compartilhe o post na sua conta",
-    type: "twitter",
-    rewardInCents: 300,
-    state: "Concluido",
-    endDate: "2026-03-20",
-  },
-  {
-    id: 3,
-    title: "Avaliar aplicativo",
-    description: "Avalie o app com 5 estrelas na loja",
-    type: "rate",
-    rewardInCents: 400,
-    state: "Concluido",
-    endDate: "2026-02-08",
+    deadline: daysFromNow(-2),
   },
   {
     id: 4,
-    title: "Assistir vídeo no Youtube",
-    description: "Assita o vídeo completo",
-    type: "youtube",
-    rewardInCents: 280,
-    state: "Concluido",
-    endDate: "2026-07-05",
-  }
-]
+    title: "Avaliar aplicativo",
+    description: "Avalie o app com 5 estrelas na loja.",
+    rewardInCents: 400,
+    progress: 0,
+    deadline: daysFromNow(6),
+  },
+];
+
+const mockCompleted = [
+  { id: 1, title: "Curtir vídeo no TikTok", rewardInCents: 250 },
+  { id: 2, title: "Compartilhar post no X", rewardInCents: 300 },
+  { id: 3, title: "Avaliar aplicativo", rewardInCents: 400 },
+];
 
 export function Home() {
   const { user } = useAuth();
-  function handleViewAllActivities() {
-    console.log("Abrir páginas com todas as atividades");
-  }
+  const navigate = useNavigate();
+
+  const firstName = user?.name?.split(" ")[0];
+
+  // Missão em destaque: a que está mais perto de ser concluída
+  const featured = [...mockActivities].sort(
+    (a, b) => b.progress - a.progress,
+  )[0];
+
+  // As demais ficam na lista "Em andamento"
+  const others = mockActivities.filter(
+    (activity) => activity.id !== featured.id,
+  );
+
   return (
-    <div className="relative min-h-screen bg-[#010612]">
-      <div className="pointer-events-none absolute inset-0 bg-linear-to-br from-[#06152d] via-[#020b1d] to-[#010612]" />
-      <div className="relative z-10">
-        <Header />
+    <div className="min-h-screen bg-tl-bg px-6 py-8 text-tl-tx lg:px-10">
+      <header className="flex items-end justify-between gap-4">
+        <div>
+          <h1 className="text-4xl font-semibold tracking-tight">
+            Olá{firstName ? `, ${firstName}` : ""}
+          </h1>
 
-        <main className="px-8 pb-8">
-          <section className="py-8">
-            <h2 className="text-[27px] font-bold text-white">
-              Bem-vindo de volta, {user?.name}
-            </h2>
+          <p className="mt-1.5 text-sm text-tl-mu">
+            Complete missões, ganhe recompensas e evolua todos os dias.
+          </p>
+        </div>
 
-            <p className="mt-1 text-[15px] text-slate-400">
-              Complete missões, ganhe recompensas e evolua todos os dias.
-            </p>
-          </section>
+        <UserMenu />
+      </header>
 
-          <section className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-            <DashboardCard
-              title="Atividades Concluídas"
-              value="128"
-              detail="+12 essa semana"
-              icon={Clipboard}
-              color="blue"
-            />
+      <div className="mt-7 grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
+        <div className="flex min-w-0 flex-col gap-6">
+          <FeaturedMission
+            mission={featured}
+            onContinue={() => navigate("/my-mission")}
+          />
 
-            <DashboardCard
-              title="Atividades Concluídas"
-              value="128"
-              detail="+12 essa semana"
-              icon={ClipboardCheck}
-              color="green"
-            />
+          <InProgressMissions
+            activities={others}
+            onViewAll={() => navigate("/my-mission")}
+          />
 
-            <DashboardCard
-              title="Atividades em Andamento"
-              value="7"
-              detail="2 próximas do prazo"
-              icon={Gem}
-              color="purple"
-            />
+          <WeekStreak
+            activeDays={[true, true, true, true, true, false, false]}
+          />
+        </div>
 
-            <DashboardCard
-              title="Recompensas Ganhas"
-              value="R$ 2.430,50"
-              detail="+R$ 340 essa semana"
-              icon={Trophy}
-              color="yellow"
-            />
-          </section>
+        <div className="flex min-w-0 flex-col gap-6">
+          <BalanceCardHome
+            balanceInCents={154367}
+            totalEarnedInCents={243050}
+            weekEarnedInCents={34000}
+            onWithdraw={() => navigate("/Wallet")}
+          />
 
-          <section className="mt-6 grid grid-cols-1 gap-4 xl:grid-cols-2">
-            <div className="min-w-0">
-              <PerformanceCard />
-            </div>
+          <LevelCard level={18} currentXp={1680} maxXp={2000} />
 
-            <div className="min-w-0">
-              <ProfileCard />
-            </div>
-
-            <div className="grid min-w-0 grid-cols-1 gap-4 xl:col-span-2 xl:grid-cols-2">
-              <ActivitiesInProgress
-                activities={mockActivities}
-                onViewAll={handleViewAllActivities}
-              />
-              <ActivitiesCompleted 
-              activities={completedAcitivity} 
-              onViewAll={handleViewAllActivities}/>
-            </div>
-          </section>
-        </main>
+          <RecentCompleted
+            activities={mockCompleted}
+            onViewAll={() => navigate("/Historic")}
+          />
+        </div>
       </div>
     </div>
   );
