@@ -1,235 +1,88 @@
-import { User, ChartLine, Clipboard, Gift, Mail, Lock } from "lucide-react";
-import YoutubeIcon from "../../assets/youtube_fundo_transparente.png";
-import InstagramIcon from "../../assets/instagram_fundo_transparente.png";
 import { useState } from "react";
-import { useNavigate } from "react-router";
-import { Toast } from "./MyToast";
-import * as UserService from "../../service/userService.js"
 import { toast } from "@/components/ui/toast";
+import * as UserService from "../../service/userService.js";
+import { Field, btnPrimary, inputClass } from "./Surface";
 
 export function RegisterForm({ onGoToLogin }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const navigate = useNavigate();
+  const [loading, setLoading] = useState(false);
 
-  /*const [notification, setNotification] = useState({
-    message: "",
-    type: "success",
-    visible: false,
-  });*/
-
-  /*function showNotification(message, type = "success"){
-    setNotification({
-      message,
-      type,
-      visible: true,
-    });
-
-    setTimeout(() => {
-      setNotification((previous) => ({
-        ...previous,
-        visible: false,
-      }));
-    }, 3000);
-  }*/
-
-  async function handleRegister(event){
+  async function handleRegister(event) {
     event.preventDefault();
 
-    if(password !== confirmPassword){
-        toast.add({
-          description: "As senhas não são iguais.",
-          type: "warning"
-        })
-        return;
-      }
+    if (password !== confirmPassword) {
+      toast.add({ description: "As senhas não são iguais.", type: "warning" });
+      return;
+    }
+
+    setLoading(true);
 
     const registerPromise = UserService.register(name, email, password, confirmPassword);
 
     toast.promise(registerPromise, {
       loading: "Efetuando cadastro...",
       success: (data) => data.message,
-      error: (error) => {
-        if(error instanceof TypeError){
-          return "Não foi possível se comunicar com o servidor."
-        }
-        return error.message;
-      }
-    })
+      error: (error) =>
+        error instanceof TypeError
+          ? "Não foi possível se comunicar com o servidor."
+          : error.message,
+    });
 
-    try{
-      const data = await registerPromise;
+    try {
+      await registerPromise;
 
-      console.log(data)
-
-      setTimeout(() => {
-        onGoToLogin();
-      }, 1000);
-    }
-    catch (error){
-      console.log(error) 
+      setTimeout(onGoToLogin, 1000);
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
     }
   }
 
+  const fields = [
+    { id: "reg-name", label: "Nome", type: "text", value: name, set: setName },
+    { id: "reg-email", label: "Email", type: "email", value: email, set: setEmail },
+    { id: "reg-password", label: "Senha", type: "password", value: password, set: setPassword },
+    { id: "reg-confirm", label: "Confirmar senha", type: "password", value: confirmPassword, set: setConfirmPassword },
+  ];
+
   return (
-    <div className="w-full max-w-107.5 rounded-xl border border-white/10 bg-white/2.5 p-8">
-      <h2 className="text-3xl text-center font-bold text-white">
-        Crie sua conta Gratuita
-      </h2>
+    <div className="w-full max-w-105">
+      <h2 className="text-3xl font-semibold tracking-tight">Crie sua conta gratuita</h2>
 
-      <p className="text-sm mt-2 text-gray-400 text-center">
-        Digite suas credenciais para criar sua conta
-      </p>
+      <p className="mt-2 text-sm text-tl-mu">Digite seus dados para começar</p>
 
-      <form onSubmit={handleRegister} className="mt-8">
-        <div className="space-y-5">
-          {/* Name input */}
-
-          <div className="relative">
-            <User className="pointer-events-none absolute right-3 top-1/2 size-5 -translate-y-1/2 text-gray-500" />
-
+      <form onSubmit={handleRegister} className="mt-8 space-y-4">
+        {fields.map((f) => (
+          <Field key={f.id} label={f.label} htmlFor={f.id}>
             <input
-              type="text"
-              name="name"
-              value={name}
-              onChange={(event) => setName(event.target.value)}
+              id={f.id}
+              type={f.type}
               required
-              placeholder=" "
-              className="peer w-full rounded-lg border border-slate-600 bg-[#0f172a] px-3 py-3 text-white outline-none transition duration-300 focus:border-[#38bdf8]"
+              value={f.value}
+              onChange={(event) => f.set(event.target.value)}
+              className={inputClass}
             />
+          </Field>
+        ))}
 
-            <label
-              htmlFor="text"
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 bg-[#0f172a] px-1 text-sm text-slate-400 transition-all duration-300 peer-focus:top-0 peer-focus:translate-y-[-50%] peer-focus:text-xs peer-focus:text-[#38bdf8] peer-not-placeholder-shown:top-0 peer-not-placeholder-shown:translate-y-[-50%] peer-not-placeholder-shown:text-xs"
-            >
-              Nome
-            </label>
-          </div>
+        <button type="submit" disabled={loading} className={`${btnPrimary} mt-2 h-11 w-full`}>
+          Criar conta
+        </button>
 
-          {/* Email input */}
-
-          <div className="relative">
-            <Mail className="pointer-events-none absolute right-3 top-1/2 size-5 -translate-y-1/2 text-gray-500" />
-
-            <input
-              type="email"
-              name="email"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              required
-              placeholder=" "
-              className="peer w-full rounded-lg border border-slate-600 bg-[#0f172a] px-3 py-3 text-white outline-none transition duration-300 focus:border-[#38bdf8]"
-            />
-
-            <label
-              htmlFor="text"
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 bg-[#0f172a] px-1 text-sm text-slate-400 transition-all duration-300 peer-focus:top-0 peer-focus:translate-y-[-50%] peer-focus:text-xs peer-focus:text-[#38bdf8] peer-not-placeholder-shown:top-0 peer-not-placeholder-shown:translate-y-[-50%] peer-not-placeholder-shown:text-xs"
-            >
-              Email
-            </label>
-          </div>
-
-          {/* Senha input */}
-          <div className="relative">
-            <Lock className="pointer-events-none absolute right-3 top-1/2 size-5 -translate-y-1/2 text-gray-500" />
-
-            <input
-              type="password"
-              name="password"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              required
-              placeholder=" "
-              className="peer w-full rounded-lg border border-slate-600 bg-[#0f172a] px-3 py-3 text-white outline-none transition duration-300 focus:border-[#38bdf8]"
-            />
-
-            <label
-              htmlFor="text"
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 bg-[#0f172a] px-1 text-sm text-slate-400 transition-all duration-300 peer-focus:top-0 peer-focus:translate-y-[-50%] peer-focus:text-xs peer-focus:text-[#38bdf8] peer-not-placeholder-shown:top-0 peer-not-placeholder-shown:translate-y-[-50%] peer-not-placeholder-shown:text-xs"
-            >
-              Senha
-            </label>
-          </div>
-
-          {/* Confirm Senha input*/}
-
-          <div className="relative">
-            <Lock className="pointer-events-none absolute right-3 top-1/2 size-5 -translate-y-1/2 text-gray-500" />
-
-            <input
-              type="password"
-              name="confirmPassword"
-              value={confirmPassword}
-              onChange={(event) => setConfirmPassword(event.target.value)}
-              required
-              placeholder=" "
-              className="peer w-full rounded-lg border border-slate-600 bg-[#0f172a] px-3 py-3 text-white outline-none transition duration-300 focus:border-[#38bdf8]"
-            />
-
-            <label
-              htmlFor="text"
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 bg-[#0f172a] px-1 text-sm text-slate-400 transition-all duration-300 peer-focus:top-0 peer-focus:translate-y-[-50%] peer-focus:text-xs peer-focus:text-[#38bdf8] peer-not-placeholder-shown:top-0 peer-not-placeholder-shown:translate-y-[-50%] peer-not-placeholder-shown:text-xs"
-            >
-              Confirmar senha
-            </label>
-          </div>
-
+        <p className="text-center text-sm text-tl-mu">
+          Já tem uma conta?{" "}
           <button
-            type="submit"
-            className="w-full bg-blue-700 h-10 rounded-lg font-semibold transition-colors hover:bg-blue-500 cursor-pointer active:scale-95"
+            type="button"
+            onClick={onGoToLogin}
+            className="cursor-pointer font-semibold text-tl-tx hover:underline"
           >
-            Entrar
+            Voltar ao login
           </button>
-
-          <div className="mt-6">
-            <div className="flex items-center gap-4">
-              <div className="h-px flex-1 bg-white/10" />
-
-              <span className="text-sm text-gray-500">ou continue com</span>
-
-              <div className="h-px flex-1 bg-white/10" />
-            </div>
-
-            <div className="mt-5 grid grid-cols-2 gap-3">
-              <button
-                type="button"
-                className="flex items-center justify-center gap-3 rounded-lg border border-white/10 bg-black/20 px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-white/5 cursor-pointer"
-              >
-                <img
-                  src={YoutubeIcon}
-                  alt=""
-                  className="h-9 w-9 object-contain"
-                />
-                Youtube
-              </button>
-
-              <button
-                type="button"
-                className="flex items-center justify-center gap-3 rounded-lg border border-white/10 bg-black/20 px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-white/5 cursor-pointer"
-              >
-                <img
-                  src={InstagramIcon}
-                  alt=""
-                  className="h-7 w-7 object-contain"
-                />
-                Instagram
-              </button>
-            </div>
-
-            <p className="mt-6 text-center text-sm text-gray-400">
-              Já tem uma conta?{" "}
-              <button
-                type="button"
-                onClick={onGoToLogin}
-                className="font-semibold text-blue-500 hover:underline hover:text-blue-400 cursor-pointer"
-              >
-                Voltar ao login
-              </button>
-            </p>
-          </div>
-        </div>
+        </p>
       </form>
     </div>
   );

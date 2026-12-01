@@ -1,97 +1,56 @@
 import { useEffect, useState } from "react";
-
-import {
-  Search,
-  ClipboardList,
-  Smartphone,
-  Users,
-  Trophy,
-  ChevronDown,
-  Clock3,
-  CircleCheck,
-  Star,
-} from "lucide-react";
-
+import { CircleCheck, Clock3, Search, Star } from "lucide-react";
+import { Page } from "../components/layout/Page";
 import { MissionCard } from "../components/missions/MissionCard";
-import { MissionProgress } from "../components/missions/MissionProgress";
 import { MissionTips } from "../components/missions/MissionTips";
+import { missionCategories } from "../components/missions/missionTypes";
+import { Card, Chip, inputClass } from "../components/ui/Surface";
 import * as TaskService from "../service/taskService.js";
-import { Toast } from "../components/ui/MyToast.jsx";
 
-import { Sidebar } from "../components/layout/Sidebar";
-import { Header } from "../components/layout/Header";
-import { toast } from "@/components/ui/toast";
+const tips = [
+  {
+    icon: Clock3,
+    title: "Fique atento aos prazos",
+    description:
+      "Complete as missões dentro do prazo para garantir sua recompensa.",
+  },
+  {
+    icon: CircleCheck,
+    title: "Leia as instruções",
+    description:
+      "Leia atentamente os requisitos de cada missão para cumprir corretamente.",
+  },
+  {
+    icon: Star,
+    title: "Seja consistente",
+    description: "Complete missões regularmente e aumente seus ganhos!",
+  },
+];
 
 export default function SearchMission() {
-  const [selectedCategory, setSelectedCategory] = useState("Todas");
-  const [loading, setLoading] = useState(true);
-  const [tasks, setTasks] = useState([]);
-  const [error, setError] = useState("");
+  const [category, setCategory] = useState(null);
   const [search, setSearch] = useState("");
-  /*const [notification, setNotification] = useState({
-    message: "",
-    type: "success",
-    visible: false,
-  });*/
+  const [tasks, setTasks] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function loadTasks() {
       try {
         const response = await TaskService.getAvaliableTasks();
 
-        setTasks(response.rows);
-        
+        setTasks(response.rows ?? []);
       } catch (error) {
         console.log("Erro ao carregar as Tasks: ", error);
       } finally {
         setLoading(false);
       }
     }
+
     loadTasks();
   }, []);
 
-  const categories = [
-    "Todas",
-    "Redes Sociais",
-    "Vídeos",
-    "Pesquisas",
-    "Apps",
-    "Indique e Ganhe",
-    "Especiais",
-  ];
-
-  const tips = [
-    {
-      icon: Clock3,
-      iconColor: "text-blue-500",
-      background: "bg-blue-500/10",
-      title: "Fique atento aos prazos",
-      description:
-        "Complete as missões dentro do prazo para garantir sua recompensa.",
-    },
-
-    {
-      icon: CircleCheck,
-      iconColor: "text-green-500",
-      background: "bg-green-500/10",
-      title: "Leia as instruções",
-      description:
-        "Leia atentamente os requisitos de cada missão para cumprir corretamente.",
-    },
-
-    {
-      icon: Star,
-      iconColor: "text-yellow-400",
-      background: "bg-yellow-500/10",
-      title: "Seja consistente",
-      description: "Complete missões regularmente e aumente seus ganhos!",
-    },
-  ];
-
-  // Filtro de pesquisas
   const filteredMissions = tasks.filter((task) => {
-    const matchesCategory =
-      selectedCategory === "Todas" || task.mission_type === selectedCategory;
+    const matchesCategory = !category || task.mission_type === category;
 
     const matchesSearch = task.mission_title
       .toLowerCase()
@@ -100,109 +59,85 @@ export default function SearchMission() {
     return matchesCategory && matchesSearch;
   });
 
-  function removeTaskFromArray(taskId){
-    setTasks((previousTask) => 
-      previousTask.filter(
-        (task) => task.mission_id !== taskId
-      )
-    );
-  }
-  function showNotification() {
-    toast.add({
-      description: "Missão aceita com sucesso",
-      type: "success"
-    });
+  function removeTaskFromArray(taskId) {
+    setTasks((previous) => previous.filter((task) => task.mission_id !== taskId));
   }
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#06152d] via-[#020b1d] to-[#010612] text-white">
-      
-      <Header />
+    <Page
+      title="Explorar Missões"
+      subtitle="Descubra novas missões e ganhe recompensas incríveis."
+      actions={
+        <div className="relative hidden w-72 sm:block">
+          <input
+            type="search"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            placeholder="Buscar missões..."
+            aria-label="Buscar missões"
+            className={`${inputClass} pr-10`}
+          />
 
-      <Sidebar />
-
-      <main className="min-h-screen px-8 py-7">
-        <div className="grid grid-cols-[minmax(0,2.1fr)_minmax(320px,1fr)] gap-8">
-          <section>
-            <div>
-              <h1 className="text-[27px] font-bold text-white">
-                Explorar Missões
-              </h1>
-
-              <p className="mt-1 text-[15px] text-slate-400">
-                Descubra novas missões e ganhe recompensas incríveis. Complete
-                atividades e evolua seu perfil!
-              </p>
-            </div>
-
-            {/* Categorias */}
-            <div className="mt-7 flex flex-wrap gap-3">
-              {categories.map((category) => (
-                <button
-                  key={category}
-                  onClick={() => setSelectedCategory(category)}
-                  className={`rounded-lg border px-4 py-2 text-sm transition-all duration-300 active:scale-95 ${
-                    selectedCategory === category
-                      ? `border-blue-600 bg-blue-600 text-white`
-                      : `border-slate-800 bg-transparent text-slate-400 hover:border-slate-700 hover:bg-slate-800/40 hover:text-white`
-                  }`}
-                >
-                  {category}
-                </button>
-              ))}
-            </div>
-
-            {/* Missões */}
-            <div className="mt-5 flex flex-col gap-3">
-              {filteredMissions.map((task) => (
-                <MissionCard
-                  key={task.mission_id}
-                  taskId={task.mission_id}
-                  title={task.mission_title}
-                  description={task.mission_description}
-                  reward={task.mission_reward}
-                  type={task.mission_type}
-                  deadline={task.mission_deadline}
-                  onAcceptedMission={removeTaskFromArray}
-                  showNotification={showNotification}
-                />
-              ))}
-
-              {filteredMissions.length === 0 && (
-                <div className="flex min-h-40 items-center justify-center rounded-xl border border-slate-800 bg-[#07162b]">
-                  <p className="text-slate-400">Nenhuma missão encontrada.</p>
-                </div>
-              )}
-            </div>
-
-            {/* Carregar mais */}
-            <button className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-slate-800 bg-[#07162b] py-3 text-sm text-slate-300 transition hover:bg-slate-800/50">
-              Carregar mais missões
-              <ChevronDown size={17} />
-            </button>
-          </section>
-
-          <section className="flex flex-col gap-5 mt-21.75">
-            {/* Busca */}
-            <div className="relative">
-              <input
-                type="text"
-                value={search}
-                onChange={(event) => setSearch(event.target.value)}
-                placeholder="Buscar missões..."
-                className="w-full rounded-xl border border-slate-800 bg-transparent py-3 pl-4 pr-11 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-blue-500"
-              />
-
-              <Search
-                size={19}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"
-              />
-            </div>
-
-            <MissionTips title={"Dicas"} tips={tips} />
-          </section>
+          <Search
+            size={17}
+            className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-tl-mu"
+          />
         </div>
-      </main>
-    </div>
+      }
+    >
+      <div className="flex flex-wrap gap-2.5">
+        {missionCategories.map((item) => (
+          <Chip
+            key={item.label}
+            active={category === item.value}
+            onClick={() => setCategory(item.value)}
+          >
+            {item.label}
+          </Chip>
+        ))}
+      </div>
+
+      <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="flex flex-col gap-3">
+          {loading && (
+            <p className="py-10 text-center text-sm text-tl-mu">
+              Carregando missões...
+            </p>
+          )}
+
+          {!loading &&
+            filteredMissions.map((task) => (
+              <MissionCard
+                key={task.mission_id}
+                taskId={task.mission_id}
+                title={task.mission_title}
+                description={task.mission_description}
+                reward={task.mission_reward}
+                type={task.mission_type}
+                deadline={task.mission_deadline}
+                onAcceptedMission={removeTaskFromArray}
+              />
+            ))}
+
+          {!loading && filteredMissions.length === 0 && (
+            <div className="flex min-h-40 items-center justify-center rounded-2xl border border-tl-bd bg-tl-sf">
+              <p className="text-sm text-tl-mu">Nenhuma missão encontrada.</p>
+            </div>
+          )}
+        </div>
+
+        <aside className="flex flex-col gap-5">
+          <MissionTips title="Dicas" tips={tips} />
+
+          <section className="rounded-2xl bg-tl-tx p-5 text-tl-bg">
+            <p className="text-xs opacity-70">Disponíveis agora</p>
+
+            <p className="my-1.5 text-4xl font-bold">{tasks.length}</p>
+
+            <p className="text-xs opacity-70">missões abertas para você</p>
+          </section>
+        </aside>
+      </div>
+    </Page>
   );
 }

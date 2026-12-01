@@ -1,175 +1,136 @@
-import { X } from "lucide-react";
 import { useState } from "react";
+import { toast } from "@/components/ui/toast";
 import { createTask } from "../../service/taskService";
-import { Toast } from "../ui/MyToast";
+import { Modal } from "../ui/Modal";
+import { Chip, Field, btnOutline, btnPrimary, inputClass } from "../ui/Surface";
+import { createMissionTypes, getMissionType } from "./missionTypes";
 
-export function CreateMissionModel({ onClose, showNotification}) {
+export function CreateMissionModel({ onClose, onCreated }) {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [type, setType] = useState("");
   const [reward, setReward] = useState("");
   const [deadline, setDeadline] = useState("");
-  const [notification, setNotification] = useState({
-    message: "",
-    type: "success",
-    visible: false,
-  });
+  const [saving, setSaving] = useState(false);
 
   async function handleSubmit(event) {
-  event.preventDefault();
+    event.preventDefault();
 
-  const taskData = { title, description, type, reward, deadline };
+    if (!type) {
+      toast.add({ description: "Escolha o tipo da missão.", type: "warning" });
+      return;
+    }
 
-  try {
-      await createTask(taskData);
-      showNotification("Missão criada com sucesso!", "success");
-      onClose()
-  } 
-  catch (error) {
-    showNotification("Erro ao criar a missão", "error");
-    console.error("Erro ao criar a missão: ", error);
+    setSaving(true);
+
+    try {
+      await createTask({ title, description, type, reward, deadline });
+
+      toast.add({ description: "Missão criada com sucesso.", type: "success" });
+
+      onCreated?.();
+      onClose();
+    } catch (error) {
+      console.error("Erro ao criar a missão: ", error);
+
+      toast.add({ description: "Erro ao criar a missão.", type: "error" });
+    } finally {
+      setSaving(false);
+    }
   }
-}
+
   return (
-    <div className="fixed inset-0 flex items-center justify-center z-50 borde border-slate-800/80 bg-black/60">
-      <div className="w-full max-w-lg rounded-xl bg-[#121828] p-6">
-        <div className="flex items-center justify-between">
-          <h2 className=" text-white text-xl font-semibold">Criar missão</h2>
-          <button
-            className="text-gray-400 hover:text-white hover:bg-red-500 border border-slate-800 rounded-md py-0.5 px-2 active:scale-95"
-            onClick={onClose}
-          >
-            <X />
+    <Modal
+      title="Criar missão"
+      subtitle="Preencha os dados para publicar uma nova missão"
+      onClose={onClose}
+      footer={
+        <>
+          <button type="button" onClick={onClose} className={btnOutline}>
+            Cancelar
           </button>
-        </div>
 
-        <p className="text-[17px] text-slate-400 py-3">
-          Preencha os dados para publicar uma nova missão
-        </p>
-
-        <form onSubmit={handleSubmit}>
-          <label className="flex py-1 font-medium">Título</label>
+          <button
+            type="submit"
+            form="create-mission-form"
+            disabled={saving}
+            className={btnPrimary}
+          >
+            {saving ? "Criando..." : "Criar missão"}
+          </button>
+        </>
+      }
+    >
+      <form
+        id="create-mission-form"
+        onSubmit={handleSubmit}
+        className="space-y-4"
+      >
+        <Field label="Título" htmlFor="mission-title">
           <input
+            id="mission-title"
+            required
             value={title}
             onChange={(event) => setTitle(event.target.value)}
-            className="flex bg-[#0b0f1c] border border-slate-800/80 rounded-md p-3 w-full outline-none"
-            placeholder="Ex: Seguir perfil no instagram"
+            placeholder="Ex: Seguir perfil no Instagram"
+            className={inputClass}
           />
+        </Field>
 
-          <label className="flex py-1 pt-3 font-medium">Descrição</label>
+        <Field label="Descrição" htmlFor="mission-description">
           <textarea
+            id="mission-description"
+            required
             value={description}
             onChange={(event) => setDescription(event.target.value)}
-            className="flex bg-[#0b0f1c] border border-slate-800/80 rounded-md p-2 w-full h-32 resize-none outline-none"
             placeholder="Explique o que o usuário precisa fazer para concluir a missão"
+            className={`${inputClass} h-28 resize-none py-3`}
           />
+        </Field>
 
-          <label className="flex py-1 pt-3 font-medium">Tipo</label>
-          <div className="flex flex-wrap gap-3 py-2">
-            <button
-              value={type}
-              onClick={() => setType("redes_sociais")}
-              type="button"
-              className={`px-3 py-1.5 rounded-full text-xs font-medium border active:scale-95 ${
-                type === "redes_sociais"
-                  ? "text-pink-200 bg-pink-500 border-pink-400"
-                  : "text-pink-400 bg-pink-500/10 border-[#3a3050] hover:bg-pink-500 hover:text-pink-200"
-              }`}
-            >
-              Redes Sociais
-            </button>
+        <div>
+          <span className="mb-1.5 block text-xs text-tl-mu">Tipo</span>
 
-            <button
-              value={type}
-              onClick={() => setType("videos")}
-              type="button"
-              className={`px-3 py-1.5 rounded-full text-xs font-medium border active:scale-95 ${
-                type === "videos"
-                  ? "text-red-200 bg-red-500 border-red-400"
-                  : "text-red-400 bg-red-500/10 border-[#4a2530] hover:bg-red-500 hover:text-red-200"
-              }`}
-            >
-              Vídeos
-            </button>
-
-            <button
-              value={type}
-              onClick={() => setType("pesquisa")}
-              type="button"
-              className={`px-3 py-1.5 rounded-full text-xs font-medium border active:scale-95 ${
-                type === "pesquisa"
-                  ? "text-blue-200 bg-blue-500 border-blue-400"
-                  : "text-blue-400 bg-blue-500/10 border-[#203a55] hover:bg-blue-500 hover:text-blue-200"
-              }`}
-            >
-              Pesquisas
-            </button>
-
-            <button
-              value={type}
-              onClick={() => setType("apps")}
-              type="button"
-              className={`px-3 py-1.5 rounded-full text-xs font-medium border active:scale-95 ${
-                type === "apps"
-                  ? "text-green-200 bg-green-600 border-green-400"
-                  : "text-green-400 bg-green-500/10 border-[#204030] hover:bg-green-600 hover:text-green-200"
-              }`}
-            >
-              Apps
-            </button>
+          <div className="flex flex-wrap gap-2">
+            {createMissionTypes.map((value) => (
+              <Chip
+                key={value}
+                active={type === value}
+                onClick={() => setType(value)}
+              >
+                {getMissionType(value).label}
+              </Chip>
+            ))}
           </div>
+        </div>
 
-          <div className="flex gap-3 border-b pb-6 border-slate-800">
-            <div className="flex-1">
-              <label className="flex py-1 pt-3 font-medium">Recompensa</label>
-              <div className="relative">
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6f7890] text-sm">
-                  R$
-                </span>
+        <div className="grid grid-cols-2 gap-4">
+          <Field label="Recompensa (R$)" htmlFor="mission-reward">
+            <input
+              id="mission-reward"
+              required
+              type="number"
+              step="0.01"
+              min="0"
+              value={reward}
+              onChange={(event) => setReward(event.target.value)}
+              placeholder="0,00"
+              className={inputClass}
+            />
+          </Field>
 
-                <input
-                  value={reward}
-                  onChange={(event) => setReward(event.target.value)}
-                  type="number"
-                  step="0.01"
-                  min="0"
-                  className="w-full bg-[#0b0f1c] border border-slate-800/80 rounded-md p-3 pl-9 pr-3 resize-none outline-none"
-                  placeholder="0,00"
-                />
-              </div>
-            </div>
-
-            <div className="flex-1">
-              <label className="block text-sm font-medium mb-2 pt-3">
-                Data Limite
-              </label>
-
-              <input
-                value={deadline}
-                onChange={(event) => setDeadline(event.target.value)}
-                type="date"
-                className="w-full bg-[#0b0f1c] border border-slate-800/80 rounded-md p-3 resize-none outline-none scheme:dark"
-              />
-            </div>
-          </div>
-
-          <div className="flex gap-4 justify-end pt-5">
-            <button
-              onClick={onClose}
-              type="button"
-              className="border border-slate-800 rounded-md py-2 px-4 text-white text-sm font-semibold hover:bg-slate-800 cursor-pointer active:scale-95"
-            >
-              Cancelar
-            </button>
-            <button
-              type="submit"
-              className="bg-blue-700 rounded-md py-2 px-4 text-sm font-semibold text-white hover:bg-blue-600 cursor-pointer active:scale-95"
-            >
-              Criar Missão
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
+          <Field label="Data limite" htmlFor="mission-deadline">
+            <input
+              id="mission-deadline"
+              required
+              type="date"
+              value={deadline}
+              onChange={(event) => setDeadline(event.target.value)}
+              className={`${inputClass} scheme-light dark:scheme-dark`}
+            />
+          </Field>
+        </div>
+      </form>
+    </Modal>
   );
 }

@@ -1,29 +1,23 @@
-import { ArrowDownToLine } from "lucide-react";
-import { ArrowLeftRight } from "lucide-react";
-import { ArrowRight } from "lucide-react";
-import logoPix from '../../assets/logo_pix.png'
+import { formatReais } from "../home/format";
 
-export function BalanceCardWallet() {
+export function BalanceCardWallet({ balance = 0, onWithdraw }) {
   return (
-    <div className="rounded-xl border border-slate-800/60 bg-[#07172b] p-5">
-      <div className="flex w-full items-center justify-between p-2">
-        <div>
-          <h3 className="text-sm text-slate-300 font-medium pb-2">Saldo disponível</h3>
+    <section className="flex flex-wrap items-center justify-between gap-5 rounded-3xl bg-tl-tx p-7 text-tl-bg">
+      <div>
+        <p className="text-xs opacity-70">Saldo disponível para saque</p>
 
-          <h1 className="text-4xl font-bold pb-2 text-green-400">R$ 48,78</h1>
-
-          <p className="text-slate-400">Disponível para saque</p>
-        </div>
-
-        <div className="items-center">
-          <button 
-          className="flex bg-blue-700 px-7 py-3 rounded-lg min-h-1.5 text-white font-medium items-center hover:bg-blue-600">
-            <img src={logoPix} alt="logo pix" className="h-5 w-5 flex"/>
-            <p className="flex px-4 items-center">Sacar via PIX</p>
-          </button>
-
-        </div>
+        <p className="mt-1 text-5xl font-bold tracking-tight">
+          {formatReais(balance)}
+        </p>
       </div>
-    </div>
+
+      <button
+        type="button"
+        onClick={onWithdraw}
+        className="cursor-pointer rounded-xl bg-tl-bg px-7 py-3.5 text-[15px] font-semibold text-tl-tx transition hover:opacity-90 active:scale-95"
+      >
+        Sacar via PIX
+      </button>
+    </section>
   );
 }

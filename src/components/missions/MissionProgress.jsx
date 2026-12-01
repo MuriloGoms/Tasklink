@@ -1,63 +1,74 @@
-import { ArrowRight } from "lucide-react";
+import { Card, SectionTitle } from "../ui/Surface";
 
-export function MissionProgress() {
+const RADIUS = 40;
+const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
+
+export function MissionProgress({
+  total = 0,
+  inProgress = 0,
+  done = 0,
+  review = 0,
+}) {
+  const ratio = total > 0 ? done / total : 0;
+
   return (
-    <div
-      className="rounded-xl border border-slate-800 bg-[#07172b] p-6
-      "
-    >
-      <h2 className="mb-6 text-lg font-semibold text-white">Seu Progresso</h2>
+    <Card>
+      <SectionTitle>Seu progresso</SectionTitle>
 
-      <div className="flex items-center gap-8">
-        {/* Círculo */}
-        <div className="relative flex h-32 w-32 items-center justify-center">
-          <svg className="h-full w-full -rotate-90" viewBox="0 0 120 120">
-            <circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" strokeWidth="7" className="text-slate-800"/>
-
-            <circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" strokeWidth="7" strokeLinecap="round" strokeDasharray="314" strokeDashoffset="95" className="text-blue-500"/>
-          </svg>
-
-          <div className="absolute flex flex-col items-center">
-            <span className="text-xl font-semibold text-white">7</span>
-
-            <span className="text-center text-xs text-slate-400">
-              Missões
-              <br />
-              ativas
-            </span>
-          </div>
-        </div>
-
-        {/* Informações */}
-        <div className="flex flex-col gap-4">
-          <ProgressItem value="3" label="Em andamento" color="bg-blue-500" />
-
-          <ProgressItem value="2" label="Concluídas" color="bg-green-500" />
-
-          <ProgressItem
-            value="2"
-            label="Aguardando avaliação"
-            color="bg-yellow-500"
+      <div className="flex items-center gap-5">
+        <svg
+          width="96"
+          height="96"
+          viewBox="0 0 96 96"
+          role="img"
+          aria-label={`${done} de ${total} missões concluídas`}
+        >
+          <circle
+            cx="48"
+            cy="48"
+            r={RADIUS}
+            fill="none"
+            stroke="var(--tl-bd)"
+            strokeWidth="8"
           />
-        </div>
+
+          <circle
+            cx="48"
+            cy="48"
+            r={RADIUS}
+            fill="none"
+            stroke="var(--tl-tx)"
+            strokeWidth="8"
+            strokeLinecap="round"
+            strokeDasharray={CIRCUMFERENCE}
+            strokeDashoffset={CIRCUMFERENCE * (1 - ratio)}
+            transform="rotate(-90 48 48)"
+          />
+
+          <text
+            x="48"
+            y="54"
+            textAnchor="middle"
+            fontSize="22"
+            fontWeight="700"
+            fill="var(--tl-tx)"
+          >
+            {total}
+          </text>
+        </svg>
+
+        <ul className="space-y-1.5 text-sm text-tl-mu">
+          <li>
+            <b className="text-tl-tx">{inProgress}</b> em andamento
+          </li>
+          <li>
+            <b className="text-tl-tx">{done}</b> concluídas
+          </li>
+          <li>
+            <b className="text-tl-tx">{review}</b> aguardando avaliação
+          </li>
+        </ul>
       </div>
-
-      <button className="mt-6 flex w-full items-center justify-between rounded-lg border border-slate-800 px-4 py-3 text-sm text-slate-300 transition  hover:bg-slate-800/50 hover:text-white">
-        Ver minhas missões
-        <ArrowRight size={18} />
-      </button>
-    </div>
-  );
-}
-
-function ProgressItem({ value, label, color }) {
-  return (
-    <div className="flex items-center gap-3">
-      <span className="font-semibold text-white">{value}</span>
-
-      <div className={`h-2 w-2 rounded-full ${color}`} />
-
-      <span className="text-sm text-slate-400">{label}</span>
-    </div>
+    </Card>
   );
 }

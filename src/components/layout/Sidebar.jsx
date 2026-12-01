@@ -1,56 +1,84 @@
-import {Home, Search, ClipboardList, Wallet, History, Users, Mail, BarChart3, Gift, Shield, Headphones, User, Headset, Icon} from "lucide-react";
-import LogoBlackBg from '../../assets/Logo_fundo_transparente.png';
+import {
+  Home,
+  Search,
+  ClipboardList,
+  Wallet,
+  History,
+  Users,
+  Mail,
+  BarChart3,
+  Gift,
+  Shield,
+  Headphones,
+} from "lucide-react";
 import { NavLink } from "react-router";
 
 const menuItems = [
-    {label: "Início", icon: Home, path: "/Home"},
-    {label: "Explorar Missões", icon: Search, path: "/search-mission"},
-    {label: "Minhas Missões", icon: ClipboardList, path: "/my-mission"},
-    {label: "Carteira", icon: Wallet, path: "/Wallet"},
-    {label: "Histórico", icon: History, path: "/Historic"},
-    {label: "Amigos", icon: User, path: "/Friends"},
-    {label: "Mensagens", icon: Mail, path: "/Message"},
-    {label: "Ranking", icon: BarChart3, path: "/Ranking"},
-    {label: "Recompensas", icon: Gift, path: "/Reward"},
-    {label: "Assinatura", icon: Shield, path: "/Plans"},
+  { label: "Início", icon: Home, path: "/home" },
+  { label: "Explorar Missões", icon: Search, path: "/search-mission" },
+  { label: "Minhas Missões", icon: ClipboardList, path: "/my-mission" },
+  { label: "Carteira", icon: Wallet, path: "/Wallet" },
+  { label: "Histórico", icon: History, path: "/Historic" },
+  { label: "Amigos", icon: Users, path: "/Friends" },
+  { label: "Mensagens", icon: Mail, path: "/Message" },
+  { label: "Ranking", icon: BarChart3, path: "/Ranking" },
+  { label: "Recompensas", icon: Gift, path: "/Reward" },
+  { label: "Assinatura", icon: Shield, path: "/Plans" },
 ];
 
-export function Sidebar(){
-    return(
-        <aside className="fixed left-0 top-0 z-40 flex h-screen w-64 flex-col border-r border-white/5 bg-[#020a18] px-4 py-6">
-            <div className="mb-8 flex items-center">
-                <div className="flex size-13 items-center justify-center">
-                    <img src={LogoBlackBg} alt="logo" className="h-16 w-16 object-contain rounded-2xl" />
-                </div>
+// Rótulo que só aparece quando a barra expande (hover ou foco por teclado)
+const labelClass =
+  "whitespace-nowrap text-sm opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100";
 
-                <h1 className="text-2xl font-bold">Tasklink</h1> 
-            </div>
+export function Sidebar() {
+  return (
+    <aside className="group fixed left-0 top-0 z-40 flex h-screen w-19 flex-col overflow-hidden border-r border-tl-bd bg-tl-bg px-4 py-6 text-tl-tx transition-[width] duration-300 ease-out hover:w-64 hover:shadow-2xl focus-within:w-64">
+      <div className="mb-6 flex h-11 items-center gap-3">
+        <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-tl-tx text-lg font-bold text-tl-bg">
+          T
+        </div>
 
-            <nav className="flex flex-1 flex-col gap-1">
-                {menuItems.map((item, index) => {
-                    const isActive = index === 0
-                    const Icon = item.icon
+        <span className={`${labelClass} text-xl font-bold`}>Tasklink</span>
+      </div>
 
-                    return(
-                        <NavLink 
-                        key={item.label} 
-                        to={item.path} 
-                        className={({ isActive }) =>
-                            `flex w-full items-center gap-4 rouded-xl px-4 py-3 text-left text-sm rounded-md ${
-                            isActive ? "bg-blue-700 cursor-pointer text-white" : "text-slate-300 hover:bg-white/5 hover:text-white cursor-pointer"}`}>
-                                <Icon size={20}/>
-                                <span>{item.label}</span>
-                        </NavLink>
-                    )
-                })}
-            </nav>
-            <div className="border-t border-white/10 pt-5">
-                <button className="flex w-full items-center gap-4 rounded-xl px-4 py-3 text-slate-300 hover:bg-white/5">
-                    <Headphones size={20}/>
-                    <span>Suporte</span>
-                </button>
-            </div>
+      <nav className="flex flex-1 flex-col gap-1.5">
+        {menuItems.map((item) => {
+          const Icon = item.icon;
 
-        </aside>
-    )
+          return (
+            <NavLink
+              key={item.label}
+              to={item.path}
+              aria-label={item.label}
+              className={({ isActive }) =>
+                `flex h-11 items-center gap-3 rounded-xl transition-colors ${
+                  isActive
+                    ? "bg-tl-s2 text-tl-tx"
+                    : "text-tl-mu hover:bg-tl-s2 hover:text-tl-tx"
+                }`
+              }
+            >
+              <span className="flex size-11 shrink-0 items-center justify-center">
+                <Icon size={20} />
+              </span>
+
+              <span className={labelClass}>{item.label}</span>
+            </NavLink>
+          );
+        })}
+      </nav>
+
+      <button
+        type="button"
+        aria-label="Suporte"
+        className="flex h-11 cursor-pointer items-center gap-3 rounded-xl text-tl-mu transition-colors hover:bg-tl-s2 hover:text-tl-tx"
+      >
+        <span className="flex size-11 shrink-0 items-center justify-center">
+          <Headphones size={20} />
+        </span>
+
+        <span className={labelClass}>Suporte</span>
+      </button>
+    </aside>
+  );
 }

@@ -46,6 +46,15 @@
     --radius-2xl: calc(var(--radius) * 1.8);
     --radius-3xl: calc(var(--radius) * 2.2);
     --radius-4xl: calc(var(--radius) * 2.6);
+
+    /* Tokens do tema preto e branco do Tasklink: bg-tl-bg, text-tl-mu, border-tl-bd... */
+    --color-tl-bg: var(--tl-bg);
+    --color-tl-sf: var(--tl-sf);
+    --color-tl-s2: var(--tl-s2);
+    --color-tl-bd: var(--tl-bd);
+    --color-tl-tx: var(--tl-tx);
+    --color-tl-mu: var(--tl-mu);
+    --color-primary-bg: var(--tl-bg);
 }
 
 :root {
@@ -81,6 +90,14 @@
     --sidebar-accent-foreground: oklch(0.205 0 0);
     --sidebar-border: oklch(0.922 0 0);
     --sidebar-ring: oklch(0.708 0 0);
+
+    /* Tema claro */
+    --tl-bg: #fafafa;
+    --tl-sf: #ffffff;
+    --tl-s2: #ebebeb;
+    --tl-bd: #e2e2e2;
+    --tl-tx: #0a0a0a;
+    --tl-mu: #5f5f5f;
 }
 
 .dark {
@@ -115,20 +132,24 @@
     --sidebar-accent-foreground: oklch(0.985 0 0);
     --sidebar-border: oklch(1 0 0 / 10%);
     --sidebar-ring: oklch(0.556 0 0);
+
+    /* Tema escuro */
+    --tl-bg: #0a0a0a;
+    --tl-sf: #111111;
+    --tl-s2: #1f1f1f;
+    --tl-bd: #2a2a2a;
+    --tl-tx: #fafafa;
+    --tl-mu: #9a9a9a;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    }
+  }
   body {
-    @apply bg-background text-foreground;
-    }
+    @apply bg-tl-bg text-tl-tx;
+  }
   html {
     @apply font-sans;
-    }
-}
-
-@theme {
-  --color-primary-bg: #17171A
+  }
 }
