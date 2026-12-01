@@ -1,58 +1,47 @@
-import { Header } from "../components/layout/Header.jsx";
-import { Sidebar } from "../components/layout/Sidebar.jsx";
-import { DashboardCard } from "../components/dashboard/DashboardCard.jsx";
-import { BalanceCardWallet } from "../components/wallet/BalanceCardWallet.jsx";
-import { TransactionCard } from "../components/wallet/TransactionCard.jsx";
-import { LimitsCard } from "../components/wallet/LimitsCard.jsx";
-import { PixCard } from "../components/wallet/PixCard.jsx";
-import { HelpCard } from "../components/wallet/HelpCard.jsx";
-import { CoinsCard } from "../components/wallet/CoinsCard.jsx";
-import {
-  BanknoteArrowDown,
-  BanknoteArrowUp,
-  RotateCw,
-  WalletIcon,
-} from "lucide-react";
-import { WalletSummaryCard } from "../components/wallet/WalletSummaryCard.jsx";
+import { useState } from "react";
+import { useNavigate } from "react-router";
+import { Page } from "../components/layout/Page";
+import { BalanceCardWallet } from "../components/wallet/BalanceCardWallet";
+import { WalletSummaryCard } from "../components/wallet/WalletSummaryCard";
+import { CoinsCard } from "../components/wallet/CoinsCard";
+import { TransactionCard } from "../components/wallet/TransactionCard";
+import { LimitsCard } from "../components/wallet/LimitsCard";
+import { HelpCard } from "../components/wallet/HelpCard";
+import { PixModal } from "../components/wallet/PixModal";
+
+// TODO: trocar pelo saldo real vindo da API
+const BALANCE = 48.78;
 
 export function Wallet() {
+  const [showPix, setShowPix] = useState(false);
+  const navigate = useNavigate();
+
   return (
-    <div className='min-h-screen bg-linear-to-br from-[#06152d] via-[#020b1d] to-[#010612] "'>
-      <Header />
-
-      <Sidebar />
-
-      <main className="px-8">
-        <div>
-          <h2 className="font-bold text-[27px] text-white">Carteira</h2>
-
-          <p className="text-slate-400">
-            Gerencie seu saldo, saques e transações.
-          </p>
-        </div>
-
-        <section className="grid grid-cols-1 gap-4 pt-4 md:grid-cols-2 lg:grid-cols-[45fr_55fr]">
-          <BalanceCardWallet />
+    <Page title="Carteira" subtitle="Gerencie seu saldo, saques e transações.">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
+        <div className="flex min-w-0 flex-col gap-5">
+          <BalanceCardWallet
+            balance={BALANCE}
+            onWithdraw={() => setShowPix(true)}
+          />
 
           <WalletSummaryCard />
-        </section>
 
-        <section className="pt-4">
-          <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1.8fr)_minmax(300px,1fr)]">
-            {/* Coluna esquerda */}
-            <div className="space-y-4">
-              <CoinsCard />
-              <TransactionCard />
-            </div>
+          <CoinsCard />
 
-            {/* Coluna direita */}
-            <div className="space-y-4">
-              <LimitsCard />
-              <HelpCard />
-            </div>
-          </div>
-        </section>
-      </main>
-    </div>
+          <TransactionCard onViewAll={() => navigate("/Historic")} />
+        </div>
+
+        <div className="flex min-w-0 flex-col gap-5">
+          <LimitsCard />
+
+          <HelpCard />
+        </div>
+      </div>
+
+      {showPix && (
+        <PixModal balance={BALANCE} onClose={() => setShowPix(false)} />
+      )}
+    </Page>
   );
 }

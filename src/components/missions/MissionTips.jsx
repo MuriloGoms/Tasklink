@@ -1,35 +1,34 @@
-import { Clock3, CircleCheck, Star } from "lucide-react";
+import { Card, SectionTitle } from "../ui/Surface";
 
-export function MissionTips({ title, tips}) {
+export function MissionTips({ title, tips = [] }) {
   return (
-    <div className="rounded-xl border border-slate-800 bg-[#07172b] p-6">
-      <h2 className="mb-6 text-lg font-semibold text-white">{title}</h2>
+    <Card>
+      <SectionTitle>{title}</SectionTitle>
 
-      <div className="flex flex-col gap-6">
+      <ul>
         {tips.map((tip) => {
           const Icon = tip.icon;
 
           return (
-            <div key={tip.title} className="flex items-start gap-4">
-              <div
-                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${tip.background}`}
-              >
-                <Icon size={22} className={tip.iconColor} />
-              </div>
+            <li
+              key={tip.title}
+              className="flex items-start gap-3.5 border-t border-tl-bd py-3.5 first:border-t-0 first:pt-0 last:pb-0"
+            >
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-tl-bd">
+                {Icon && <Icon size={17} />}
+              </span>
 
               <div>
-                <h3 className="text-sm font-semibold text-white">
-                  {tip.title}
-                </h3>
+                <h3 className="text-sm font-semibold">{tip.title}</h3>
 
-                <p className="mt-1 text-xs leading-relaxed text-slate-400">
+                <p className="mt-1 text-xs leading-relaxed text-tl-mu">
                   {tip.description}
                 </p>
               </div>
-            </div>
+            </li>
           );
         })}
-      </div>
-    </div>
+      </ul>
+    </Card>
   );
 }

@@ -1,47 +1,34 @@
-import { Info } from "lucide-react";
-import { CircleHelp } from "lucide-react";
-import { ArrowRight } from "lucide-react";
+import { Card, ProgressBar, SectionTitle, btnOutline } from "../ui/Surface";
+
+const limits = [
+  { label: "Saque diário", used: "R$ 48,78", max: "R$ 100,00", percent: 49 },
+  { label: "Saque mensal", used: "R$ 180,40", max: "R$ 500,00", percent: 36 },
+];
 
 export function LimitsCard() {
   return (
-    <div className="rounded-xl border border-slate-800 bg-[#07162b] p-5">
-      <div className="flex items-center gap-2">
-        <h2 className="text-lg font-semibold text-white">Meus limites</h2>
-        <Info size={13} className="text-slate-500" />
+    <Card>
+      <SectionTitle>Meus limites</SectionTitle>
+
+      <div className="space-y-5">
+        {limits.map((limit) => (
+          <div key={limit.label}>
+            <div className="mb-2 flex justify-between text-xs">
+              <span>{limit.label}</span>
+
+              <span className="text-tl-mu">
+                {limit.used} / {limit.max}
+              </span>
+            </div>
+
+            <ProgressBar value={limit.percent} label={limit.label} />
+          </div>
+        ))}
       </div>
 
-      {/* Limite diário */}
-      <div className="mt-5">
-        <div className="flex items-center justify-between text-[11px]">
-          <span className="font-medium text-sm text-slate-400">Saque diário</span>
-          <span className="font-medium text-sm text-slate-400">R$ 48,78 / R$ 100,00</span>
-        </div>
-
-        <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-800">
-          <div className="h-full w-[49%] rounded-full bg-blue-700" />
-        </div>
-      </div>
-
-      {/* Limite mensal */}
-      <div className="mt-5">
-        <div className="flex items-center justify-between text-[11px]">
-          <span className="font-medium text-sm text-slate-400">Saque mensal</span>
-          <span className="font-medium text-sm text-slate-400">R$ 180,40 / R$ 500,00</span>
-        </div>
-
-        <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-800">
-          <div className="h-full w-[36%] rounded-full bg-blue-700" />
-        </div>
-      </div>
-
-      <button className="mt-5 flex w-full items-center justify-between rounded-lg border border-slate-800 px-3 py-2.5 font-semibold text-xs text-slate-400 transition hover:bg-slate-800/50 hover:text-white">
-        <span className="flex items-center gap-2">
-          <CircleHelp size={15} />
-          Entenda seus limites
-        </span>
-
-        <ArrowRight size={15} />
+      <button type="button" className={`${btnOutline} mt-6 w-full`}>
+        Entenda seus limites
       </button>
-    </div>
+    </Card>
   );
 }

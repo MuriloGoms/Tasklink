@@ -119,8 +119,20 @@ export function UserMenu() {
 
             <button
               type="button"
+              onClick={() => {
+                setOpen(false);
+                navigate("/profile");
+              }}
+              className="mt-5 flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-tl-tx text-sm font-semibold text-tl-bg transition hover:opacity-90"
+            >
+              <User size={16} />
+              Ver perfil
+            </button>
+
+            <button
+              type="button"
               onClick={handleLogout}
-              className="mt-5 flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-tl-bd text-sm font-medium text-tl-tx transition hover:bg-tl-s2"
+              className="mt-2 flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-tl-bd text-sm font-medium text-tl-tx transition hover:bg-tl-s2"
             >
               <LogOut size={16} />
               Sair

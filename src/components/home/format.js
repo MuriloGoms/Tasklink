@@ -23,3 +23,17 @@ export function isOverdue(deadline) {
 export function clampProgress(progress) {
   return Math.min(Math.max(Number(progress) || 0, 0), 100);
 }
+
+// Valor já em reais (ex.: mission_reward vindo do banco)
+export function formatReais(value) {
+  return currencyFormatter.format(Number(value) || 0);
+}
+
+// Aceita "2026-12-10" ou "2026-12-10T00:00:00.000Z" e nunca quebra
+export function formatDateSafe(date) {
+  if (!date) return "—";
+
+  const parsed = new Date(`${String(date).slice(0, 10)}T00:00:00`);
+
+  return Number.isNaN(parsed.getTime()) ? "—" : dateFormatter.format(parsed);
+}

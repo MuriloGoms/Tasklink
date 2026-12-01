@@ -1,59 +1,19 @@
-import { CircleHelp, ShieldCheck, Clock3, ArrowRight  } from "lucide-react";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { Card, SectionTitle } from "../ui/Surface";
+import { Faq } from "../ui/Faq";
 
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+const items = [
+  { q: "Quanto tempo leva um saque?", a: "Saques via PIX são processados em poucos minutos. Em horários de alta demanda podem levar até 24 horas." },
+  { q: "Existe taxa para sacar?", a: "Não. O saque via PIX é gratuito, respeitando os limites diário e mensal da sua conta." },
+  { q: "Como funcionam as moedas?", a: "As moedas são ganhas em missões e podem ser convertidas em saldo. 100 moedas equivalem a R$ 0,01." },
+  { q: "Como aumentar meus limites?", a: "Seus limites crescem conforme você sobe de nível e completa missões com boa taxa de aprovação." },
+];
 
 export function HelpCard() {
-  const items = [
-    {
-      value: "plans",
-      trigger: "What subscription plans do you offer?",
-      content:
-        "We offer three subscription tiers: Starter ($9/month), Professional ($29/month), and Enterprise ($99/month). Each plan includes increasing storage limits, API access, priority support, and team collaboration features.",
-    },
-    {
-      value: "billing",
-      trigger: "How does billing work?",
-      content:
-        "Billing occurs automatically at the start of each billing cycle. We accept all major credit cards, PayPal, and ACH transfers for enterprise customers. You'll receive an invoice via email after each payment.",
-    },
-    {
-      value: "cancel",
-      trigger: "How do I cancel my subscription?",
-      content:
-        "You can cancel your subscription anytime from your account settings. There are no cancellation fees or penalties. Your access will continue until the end of your current billing period.",
-    },
-  ];
-
   return (
-      <Card className="w-full bg-[#07162b]">
-          <CardHeader>
-            <CardTitle className="text-slate-200">Dúvidas frequentes</CardTitle>
-            <CardDescription className="text-slate-400">
-              Dúvidas comuns sobre tasks, saques e planos.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Accordion defaultValue={["plans"]}>
-              {items.map((item) => (
-                <AccordionItem key={item.value} value={item.value}>
-                  <AccordionTrigger className="text-slate-300 ">{item.trigger}</AccordionTrigger>
-                  <AccordionContent className="text-slate-500">{item.content}</AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
-          </CardContent>
-        </Card>
+    <Card>
+      <SectionTitle>Dúvidas frequentes</SectionTitle>
+
+      <Faq items={items} />
+    </Card>
   );
 }
