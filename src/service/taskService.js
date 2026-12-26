@@ -1,14 +1,14 @@
 import { apiRequest }  from "./api";
 
 export async function createTask(taskData) {
-    return apiRequest("/mission/task", {
+    return apiRequest("/tasks/task", {
         method: "POST",
         body: JSON.stringify(taskData)
     });
 }
 
 export async function acceptTask(taskId){
-    const response = await apiRequest(`/mission/accepted_Task/${taskId}/accepted`, {
+    const response = await apiRequest(`/tasks/accepted_Task/${taskId}/accepted`, {
         method: "POST",
     });
 
@@ -16,7 +16,7 @@ export async function acceptTask(taskId){
 }
 
 export async function getAvaliableTasks() {
-    const response = await apiRequest("/mission/getTasks", {
+    const response = await apiRequest("/tasks/getTasks", {
         method: "GET",
     });
     
@@ -24,7 +24,7 @@ export async function getAvaliableTasks() {
 }
 
 export async function getMyTasks(){
-    const response = await apiRequest("/mission/getMyTasks", {
+    const response = await apiRequest("/tasks/getMyTasks", {
         method: "GET",
     });
 
