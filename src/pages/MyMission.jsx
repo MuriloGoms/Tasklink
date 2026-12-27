@@ -7,6 +7,9 @@ import { MissionTips } from "../components/missions/MissionTips";
 import { CreateMissionModel } from "../components/missions/CreateMissionModel";
 import { statusFilters } from "../components/missions/missionTypes";
 import { Chip, btnPrimary } from "../components/ui/Surface";
+import { DeliverMissionModal } from "../components/missions/DeliverMissionModal";
+import { ReviewMissions } from "../components/missions/ReviewMissions";
+import { MissionDetailsModal } from "../components/missions/MissionDetailsModal";
 import * as TaskService from "../service/taskService.js";
 
 const tips = [
@@ -39,6 +42,10 @@ export function MyMission() {
   const [loading, setLoading] = useState(true);
   const [showCreate, setShowCreate] = useState(false);
 
+  const [delivering, setDelivering] = useState(null);
+
+  const [selected, setSelected] = useState(null);
+
   async function loadTasks() {
     try {
       const response = await TaskService.getMyTasks();
@@ -55,8 +62,14 @@ export function MyMission() {
     loadTasks();
   }, []);
 
+  const needsReview = (task) =>
+    task.role === "creator" && task.mission_status === "IN_REVIEW";
+
+  const toReview = tasks.filter(needsReview);
+
+  // As que esperam análise ficam só na área própria
   const filteredMissions = tasks.filter(
-    (task) => !status || task.mission_status === status,
+    (task) => !needsReview(task) && (!status || task.mission_status === status),
   );
 
   const count = (value) =>
@@ -90,6 +103,8 @@ export function MyMission() {
 
       <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
         <div className="flex flex-col gap-3">
+          <ReviewMissions missions={toReview} onReviewed={loadTasks} />
+
           {loading && (
             <p className="py-10 text-center text-sm text-tl-mu">
               Carregando missões...
@@ -107,6 +122,8 @@ export function MyMission() {
                 deadline={task.mission_deadline}
                 status={task.mission_status}
                 progress={task.progress}
+                reviewMessage={task.role === "participant" ? task.review_message : null}
+                onOpen={() => setSelected(task)}
               />
             ))}
 
@@ -128,6 +145,26 @@ export function MyMission() {
           <MissionTips title="Dicas para criadores" tips={tips} />
         </aside>
       </div>
+
+      {selected && (
+        <MissionDetailsModal
+          mission={selected}
+          onClose={() => setSelected(null)}
+          onDeliver={() => {
+            setDelivering(selected);
+            setSelected(null);
+          }}
+          onAbandoned={loadTasks}
+        />
+      )}
+
+      {delivering && (
+        <DeliverMissionModal
+          mission={delivering}
+          onClose={() => setDelivering(null)}
+          onDelivered={loadTasks}
+        />
+      )}
 
       {showCreate && (
         <CreateMissionModel
