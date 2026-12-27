@@ -31,3 +31,23 @@ export async function getMyTasks(){
     console.log(response);
     return response;
 }
+
+export async function deliverMission(missionId, formData) {
+    return apiRequest(`/tasks/${missionId}/delivery`, {
+        method: "POST",
+        body: formData,
+    });
+}
+
+export async function reviewMission(missionId, { decision, message }) {
+    return apiRequest(`/tasks/${missionId}/review`, {
+        method: "POST",
+        body: JSON.stringify({ decision, message }),
+    });
+}
+
+export async function abandonMission(missionId) {
+    return apiRequest(`/tasks/${missionId}/abandon`, {
+        method: "POST",
+    });
+}

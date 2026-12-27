@@ -7,7 +7,10 @@ export async function apiRequest(endpoint, options = {}){
         ...options,
 
         headers: {
-            "Content-Type": "application/json",
+            // Com FormData o navegador define o Content-Type sozinho
+            ...(!(options.body instanceof FormData) && {
+                "Content-Type": "application/json",
+            }),
             ...(token && {
                 Authorization: `Bearer ${token}`,
             }),
