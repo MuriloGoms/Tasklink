@@ -81,8 +81,8 @@ export function DeliverMissionModal({ mission, onClose, onDelivered }) {
           <label className="flex cursor-pointer flex-col items-center gap-2 rounded-xl border border-dashed border-tl-bd px-4 py-8 text-center transition hover:border-tl-tx focus-within:border-tl-tx">
             <Paperclip size={20} />
             <span className="text-sm font-medium">Anexar foto ou arquivo</span>
-            <span className="text-xs text-tl-mu">Imagem ou PDF, até 10 MB</span>
-            <input type="file" accept="image/*,.pdf" onChange={handleFile} className="sr-only" />
+            <span className="text-xs text-tl-mu">JPG, PNG, WEBP ou PDF, até 10 MB</span>
+            <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" onChange={handleFile} className="sr-only" />
           </label>
         )}
 

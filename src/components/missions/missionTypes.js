@@ -27,6 +27,7 @@ export const createMissionTypes = ["redes_sociais", "videos", "pesquisa", "apps"
 
 // Status (mission_status) -> texto e estilo do chip
 export const missionStatuses = {
+  OPEN: { label: "Aberta", variant: "default" },
   IN_PROGRESS: { label: "Em andamento", variant: "filled" },
   COMPLETED: { label: "Concluída", variant: "filled" },
   IN_REVIEW: { label: "Em análise", variant: "default" },
