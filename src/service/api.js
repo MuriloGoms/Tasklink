@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:3000"
+export const API_URL = "http://localhost:3000"
 
 export async function apiRequest(endpoint, options = {}){
     const token = localStorage.getItem("token");
