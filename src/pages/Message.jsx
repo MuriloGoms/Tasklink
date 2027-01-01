@@ -1,54 +1,128 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Paperclip, X } from "lucide-react";
+import { toast } from "@/components/ui/toast";
 import { Page } from "../components/layout/Page";
-import { Tag, btnPrimary, inputClass } from "../components/ui/Surface";
+import { Tag, btnOutline, btnPrimary, inputClass } from "../components/ui/Surface";
+import { useAuth } from "../context/AuthContext";
+import { useRealtime } from "../hooks/useRealtime";
+import { API_URL } from "../service/api";
+import * as MessageService from "../service/messageService";
 
-// TODO: trocar pelas conversas reais quando houver API de mensagens
-const initialConversations = [
-  { id: 1, name: "Suporte Tasklink", time: "14:32", unread: 0, messages: [
-    { from: "them", text: "Olá! Como podemos ajudar?" },
-    { from: "me", text: "Meu saque via PIX ainda está em processo." },
-    { from: "them", text: "Verificamos aqui: ele foi aprovado e cai na sua conta em instantes." },
-  ]},
-  { id: 2, name: "Ana Souza", time: "11:05", unread: 2, messages: [{ from: "them", text: "Consegui terminar a missão!" }] },
-  { id: 3, name: "Bruno Lima", time: "Ontem", unread: 0, messages: [{ from: "them", text: "Valeu pelo convite!" }] },
-  { id: 4, name: "Criador · Pesquisa", time: "Ontem", unread: 1, messages: [{ from: "them", text: "Pode reenviar o comprovante?" }] },
-];
+const MAX_SIZE = 10 * 1024 * 1024;
+const ACCEPT = ".jpg,.jpeg,.png,.webp,.pdf,.doc,.docx,.xls,.xlsx,.txt";
+
+// Rótulo das mensagens geradas pelo fluxo da missão
+const events = {
+  delivery: "Entrega enviada",
+  approved: "Entrega aceita",
+  rejected: "Entrega recusada",
+};
+
+const formatTime = (date) =>
+  new Date(date).toLocaleString("pt-BR", {
+    day: "2-digit",
+    month: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 
 export function Message() {
-  const [conversations, setConversations] = useState(initialConversations);
-  const [activeId, setActiveId] = useState(1);
+  const { user } = useAuth();
+  const [conversations, setConversations] = useState([]);
+  const [activeId, setActiveId] = useState(null);
+  const [messages, setMessages] = useState([]);
   const [search, setSearch] = useState("");
   const [draft, setDraft] = useState("");
+  const [file, setFile] = useState(null);
+  const [sending, setSending] = useState(false);
+  const activeRef = useRef(null);
+  const listRef = useRef(null);
 
-  const active = conversations.find((c) => c.id === activeId);
-
-  const visible = conversations.filter((c) =>
-    c.name.toLowerCase().includes(search.toLowerCase()),
-  );
-
-  function openConversation(id) {
-    setActiveId(id);
-    setConversations((prev) => prev.map((c) => (c.id === id ? { ...c, unread: 0 } : c)));
+  async function loadConversations() {
+    const { rows } = await MessageService.getConversations();
+    // a conversa aberta já está sendo lida
+    setConversations(rows.map((c) => (c.user_id === activeRef.current ? { ...c, unread: 0 } : c)));
+    return rows;
   }
 
-  function handleSend(event) {
+  async function loadMessages(id) {
+    const { rows } = await MessageService.getMessages(id);
+    // ignora a resposta se o usuário já trocou de conversa
+    if (activeRef.current === id) setMessages(rows);
+  }
+
+  async function refresh() {
+    try {
+      if (activeRef.current) await loadMessages(activeRef.current);
+      const rows = await loadConversations();
+      if (!activeRef.current && rows.length > 0) await openConversation(rows[0].user_id);
+    } catch (error) {
+      toast.add({ description: error.message, type: "error" });
+    }
+  }
+
+  async function openConversation(id) {
+    activeRef.current = id;
+    setActiveId(id);
+    setMessages([]);
+    setDraft("");
+    setFile(null);
+
+    try {
+      await loadMessages(id);
+      await loadConversations();
+    } catch (error) {
+      toast.add({ description: error.message, type: "error" });
+    }
+  }
+
+  useEffect(() => {
+    refresh();
+  }, []);
+
+  useRealtime(refresh);
+
+  useEffect(() => {
+    listRef.current?.scrollTo(0, listRef.current.scrollHeight);
+  }, [messages]);
+
+  function handleFile(event) {
+    const selected = event.target.files?.[0];
+    event.target.value = "";
+
+    if (selected && selected.size > MAX_SIZE) {
+      toast.add({ description: "O arquivo deve ter até 10 MB.", type: "warning" });
+    } else if (selected) {
+      setFile(selected);
+    }
+  }
+
+  async function handleSend(event) {
     event.preventDefault();
 
-    const text = draft.trim();
+    if (sending || (!draft.trim() && !file)) return;
 
-    if (!text) return;
+    setSending(true);
 
-    setConversations((prev) =>
-      prev.map((c) =>
-        c.id === activeId ? { ...c, messages: [...c.messages, { from: "me", text }] } : c,
-      ),
-    );
-
-    setDraft("");
+    try {
+      await MessageService.sendMessage(activeId, draft.trim(), file);
+      setDraft("");
+      setFile(null);
+      await refresh();
+    } catch (error) {
+      toast.add({ description: error.message, type: "error" });
+    } finally {
+      setSending(false);
+    }
   }
 
+  const active = conversations.find((c) => c.user_id === activeId);
+  const visible = conversations.filter((c) =>
+    c.user_name.toLowerCase().includes(search.toLowerCase()),
+  );
+
   return (
-    <Page title="Mensagens" subtitle="Converse com criadores de missões e com o suporte.">
+    <Page title="Mensagens" subtitle="Converse com criadores e participantes das missões.">
       <div className="grid h-[calc(100vh-14rem)] min-h-[480px] grid-cols-1 gap-5 lg:grid-cols-[340px_minmax(0,1fr)]">
         <aside className="flex min-h-0 flex-col gap-1 rounded-2xl border border-tl-bd bg-tl-sf p-3.5">
           <input
@@ -61,27 +135,32 @@ export function Message() {
           />
 
           <div className="min-h-0 flex-1 overflow-y-auto">
+            {conversations.length === 0 && (
+              <p className="p-3 text-sm text-tl-mu">
+                Nenhuma conversa ainda. Ela é criada quando uma missão é entregue.
+              </p>
+            )}
+
             {visible.map((c) => (
               <button
-                key={c.id}
+                key={c.user_id}
                 type="button"
-                onClick={() => openConversation(c.id)}
+                onClick={() => openConversation(c.user_id)}
                 className={`flex w-full cursor-pointer items-center gap-3 rounded-xl p-3 text-left transition hover:bg-tl-s2 ${
-                  c.id === activeId ? "bg-tl-s2" : ""
+                  c.user_id === activeId ? "bg-tl-s2" : ""
                 }`}
               >
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-tl-bd text-sm font-semibold">
-                  {c.name[0]}
+                  {c.user_name[0]}
                 </span>
 
                 <span className="min-w-0 flex-1">
                   <span className="flex justify-between gap-2">
-                    <b className="truncate text-sm">{c.name}</b>
-                    <span className="text-xs text-tl-mu">{c.time}</span>
+                    <b className="truncate text-sm">{c.user_name}</b>
+                    <span className="text-xs text-tl-mu">{formatTime(c.sent_at)}</span>
                   </span>
-
                   <span className="mt-0.5 block truncate text-xs text-tl-mu">
-                    {c.messages[c.messages.length - 1]?.text}
+                    {c.content || c.attachment_name || "Atualização da missão"}
                   </span>
                 </span>
 
@@ -92,42 +171,84 @@ export function Message() {
         </aside>
 
         <section className="flex min-h-0 flex-col rounded-2xl border border-tl-bd bg-tl-sf">
-          <header className="flex items-center gap-3 border-b border-tl-bd px-5 py-4">
-            <span className="flex size-10 items-center justify-center rounded-full border border-tl-bd font-semibold">
-              {active?.name[0]}
-            </span>
+          {active ? (
+            <>
+              <header className="border-b border-tl-bd px-5 py-4">
+                <b>{active.user_name}</b>
+              </header>
 
-            <b>{active?.name}</b>
-          </header>
+              <div ref={listRef} className="flex flex-1 flex-col gap-3 overflow-y-auto p-5">
+                {messages.map((m) => (
+                  <MessageBubble key={m.message_id} message={m} mine={String(m.sender_id) === String(user?.id)} />
+                ))}
+              </div>
 
-          <div className="flex flex-1 flex-col gap-3 overflow-y-auto p-5">
-            {active?.messages.map((m, index) => (
-              <p
-                key={index}
-                className={`max-w-[70%] rounded-2xl border px-4 py-2.5 text-sm leading-relaxed ${
-                  m.from === "me"
-                    ? "self-end border-tl-tx bg-tl-tx text-tl-bg"
-                    : "border-tl-bd"
-                }`}
-              >
-                {m.text}
-              </p>
-            ))}
-          </div>
+              {file && (
+                <div className="flex items-center gap-2 border-t border-tl-bd px-4 pt-3 text-sm">
+                  <Paperclip size={14} />
+                  <span className="min-w-0 truncate">{file.name}</span>
+                  <button type="button" onClick={() => setFile(null)} aria-label="Remover anexo" className="cursor-pointer">
+                    <X size={14} />
+                  </button>
+                </div>
+              )}
 
-          <form onSubmit={handleSend} className="flex gap-3 border-t border-tl-bd p-4">
-            <input
-              value={draft}
-              onChange={(event) => setDraft(event.target.value)}
-              placeholder="Escreva uma mensagem..."
-              aria-label="Mensagem"
-              className={inputClass}
-            />
+              <form onSubmit={handleSend} className="flex gap-3 border-t border-tl-bd p-4">
+                <label title="Anexar imagem ou documento" className={`${btnOutline} flex items-center focus-within:border-tl-tx`}>
+                  <Paperclip size={18} />
+                  <input type="file" accept={ACCEPT} onChange={handleFile} aria-label="Anexar arquivo" className="sr-only" />
+                </label>
 
-            <button type="submit" className={btnPrimary}>Enviar</button>
-          </form>
+                <input
+                  value={draft}
+                  maxLength={2000}
+                  onChange={(event) => setDraft(event.target.value)}
+                  placeholder="Escreva uma mensagem..."
+                  aria-label="Mensagem"
+                  className={inputClass}
+                />
+
+                <button type="submit" disabled={sending} className={btnPrimary}>Enviar</button>
+              </form>
+            </>
+          ) : (
+            <p className="m-auto p-5 text-sm text-tl-mu">Selecione uma conversa.</p>
+          )}
         </section>
       </div>
     </Page>
+  );
+}
+
+function MessageBubble({ message, mine }) {
+  const url = message.attachment_url && `${API_URL}${message.attachment_url}`;
+
+  return (
+    <div
+      className={`max-w-[70%] space-y-1.5 rounded-2xl border px-4 py-2.5 text-sm leading-relaxed ${
+        mine ? "self-end border-tl-tx bg-tl-tx text-tl-bg" : "self-start border-tl-bd"
+      }`}
+    >
+      {events[message.kind] && (
+        <p className="text-xs font-semibold uppercase">
+          {events[message.kind]}
+          {message.mission_title && ` · ${message.mission_title}`}
+        </p>
+      )}
+
+      {message.content && <p className="whitespace-pre-wrap wrap-break-words">{message.content}</p>}
+
+      {url && (
+        <a href={url} target="_blank" rel="noreferrer" className="block underline">
+          {/\.(jpg|png|webp)$/.test(url) ? (
+            <img src={url} alt={message.attachment_name ?? "Anexo"} className="max-h-56 rounded-xl" />
+          ) : (
+            message.attachment_name ?? "Abrir anexo"
+          )}
+        </a>
+      )}
+
+      <p className="text-[11px] opacity-60">{formatTime(message.sent_at)}</p>
+    </div>
   );
 }
